@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Citation plein écran entre deux catégories : les mots s'allument un par un au scroll
-export default function Citation({ texte, auteur }: { texte: string; auteur: string }) {
+export default function Citation({ texte, source, legende }: { texte: string; source: string; legende: string }) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -30,7 +30,10 @@ export default function Citation({ texte, auteur }: { texte: string; auteur: str
         <p className="titre-disco text-4xl uppercase leading-tight md:text-6xl">
           {texte.split(" ").map((m, i) => <span key={i} className="citation-mot">{m} </span>)}
         </p>
-        <footer className="citation-auteur mt-8 text-sm uppercase tracking-[0.4em] text-or">— {auteur}</footer>
+        <footer className="citation-auteur mt-8">
+          <cite className="block text-sm uppercase not-italic tracking-[0.35em] text-or">{source}</cite>
+          <span className="mt-2 block text-xs uppercase tracking-[0.3em] text-argent/70">{legende}</span>
+        </footer>
       </blockquote>
     </section>
   );

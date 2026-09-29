@@ -29,11 +29,11 @@ export default function Page() {
 
       {bientot.map((l) => (
         <Fragment key={l.href}>
+        {/* citation en respiration juste avant les Services */}
+        {l.href === "#services" && <Citation {...site.citation} />}
         <Section id={l.href.slice(1)} titre={l.label}>
           {contenus[l.href] ?? <p className="text-argent">Bientôt ici.</p>}
         </Section>
-        {/* citation en respiration entre les Services et la suite */}
-        {l.href === "#services" && <Citation texte={site.citation.texte} auteur={site.citation.auteur} />}
         </Fragment>
       ))}
     </>
