@@ -70,6 +70,13 @@ html.lenis, html.lenis body { height: auto; }
 .mascotte { animation: danse 1.6s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(225,6,0,.4)); }
 .intro-rayons { background: repeating-conic-gradient(rgba(245,217,122,.35) 0 6deg, transparent 6deg 18deg); mask-image: radial-gradient(circle, #000 20%, transparent 70%); }
 
+/* Photos rondes "souvenir" */
+@keyframes flotte { 50% { transform: translateY(-10px) rotate(2deg); } }
+.bulle-souvenir { border-radius: 9999px; padding: 4px; animation: flotte 5s ease-in-out infinite;
+  background: conic-gradient(from 0deg, #fff, #c9ccd3, #6b6e75, #f5d97a, #fff, #c9ccd3, #6b6e75, #fff);
+  box-shadow: 0 0 18px rgba(245,217,122,.35), 0 8px 24px rgba(0,0,0,.6); transition: transform .3s; }
+.bulle-souvenir:hover { transform: scale(1.12); box-shadow: 0 0 28px rgba(225,6,0,.6); }
+
 /* Photos de la mosaïque d'accueil */
 @keyframes apparition { from { opacity: 0; transform: scale(1.12); } }
 .apparition-photo { animation: apparition 1s ease-out; }

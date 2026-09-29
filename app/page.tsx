@@ -1,6 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
-import MosaiqueHero from "@/components/MosaiqueHero";
+import SceneAccueil from "@/components/SceneAccueil";
 import Reveal from "@/components/Reveal";
 import MiniBoule from "@/components/MiniBoule";
 import BarreMarques from "@/components/BarreMarques";
@@ -29,16 +28,12 @@ export default function Accueil() {
           <BarreMarques />
         </div>
         <div className="order-1 flex justify-center lg:order-2">
-          <MosaiqueHero photos={accueil.galerie} mascotte={accueil.mascotte} />
+          <SceneAccueil moi={accueil.moi} souvenirs={accueil.galerie} mascotte={accueil.mascotte} />
         </div>
       </section>
 
       <section className="relative mx-auto max-w-7xl px-4 py-24">
-        <div className="mb-10 flex items-end justify-between gap-4">
-          <h2 className="titre-disco text-5xl uppercase md:text-7xl">{accueil.titreGalerie}</h2>
-          <Image src={accueil.mascotte} alt="La mascotte boule à facettes de Disco Devli" width={180} height={180}
-            className="mascotte w-28 md:w-44" />
-        </div>
+        <h2 className="titre-disco mb-14 text-center text-5xl uppercase md:text-7xl">{accueil.titreGalerie}</h2>
         <MiniBoule taille={40} className="absolute left-2 top-10" />
         <Galerie photos={accueil.galerie} />
       </section>

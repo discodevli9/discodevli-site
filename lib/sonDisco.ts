@@ -80,6 +80,39 @@ function arpege(c: AudioContext, sortie: AudioNode, t: number) {
 
 const INSTRUMENTS = [stab, cowbell, basse, cordes, arpege];
 
+function contexte() {
+  ctx ??= new AudioContext();
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
+}
+
+// À appeler dans un clic : débloque le son pour la suite
+export function debloquerSon() { try { contexte(); } catch {} }
+
+// Apparition : souffle (bruit filtré qui monte) + impact grave + scintillement
+export function jouerApparition(hauteur = 1) {
+  try {
+    const c = contexte(), t = c.currentTime;
+    const bruit = c.createBuffer(1, c.sampleRate * 0.4, c.sampleRate);
+    const d = bruit.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = c.createBufferSource(); src.buffer = bruit;
+    const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 2;
+    bp.frequency.setValueAtTime(400, t); bp.frequency.exponentialRampToValueAtTime(5000, t + 0.25);
+    const gs = c.createGain(); enveloppe(gs, t, 0.25, 0.3);
+    src.connect(bp).connect(gs).connect(c.destination); src.start(t);
+
+    const gi = c.createGain(); enveloppe(gi, t + 0.22, 0.6, 0.35); gi.connect(c.destination);
+    const o = osc(c, "sine", 150, gi, t + 0.22, 0.35);
+    o.frequency.exponentialRampToValueAtTime(45, t + 0.5);
+
+    [1, 1.5, 2].forEach((r, i) => {
+      const g = c.createGain(); enveloppe(g, t + 0.25 + i * 0.04, 0.06, 0.4); g.connect(c.destination);
+      osc(c, "triangle", 1046.5 * r * hauteur, g, t + 0.25 + i * 0.04, 0.4);
+    });
+  } catch {}
+}
+
 export function jouerSonDisco() {
   try {
     ctx ??= new AudioContext();

@@ -29,5 +29,8 @@ Mobile-first, 60 fps, prefers-reduced-motion, 3D et vidéos en lazy-load.
 ## Contenu
 Tout le contenu vient de content/ (édité via Keystatic), jamais écrit en dur dans les composants. Les fichiers déposés par l'utilisateur sont dans a_trier/.
 
+À venir : onglet "Jeux" jouable hors-ligne (appli installable / PWA) — l'utilisateur en reparlera.
+Musique : option A choisie (lecteur YouTube visible 200x200 min, règles YouTube).
+
 ## Étapes
 a) squelette+nav+thème+smooth scroll, b) accueil+boule, c) services, d) expériences+partenaires+CMS, e) réseaux+live, f) boutique+contact + tuto Vercel.

@@ -7,20 +7,23 @@
   "titreMarques": "Ils m'ont fait confiance",
   "titreGalerie": "Sur scène",
   "mascotte": "/images/mascotte.png",
+  "moi": [
+    { "src": "/images/moi/moi-1.png", "alt": "Disco Devli au micro" },
+    { "src": "/images/moi/moi-2.png", "alt": "Disco Devli en costume rouge" },
+    { "src": "/images/moi/moi-3.png", "alt": "Disco Devli qui pointe le public" }
+  ],
   "galerie": [
-    { "src": "/images/experiences/photo-01.jpg", "alt": "Disco Devli sur la scène de la Gamers Assembly" },
-    { "src": "/images/experiences/photo-02.jpg", "alt": "Disco Devli au micro sous les projecteurs" },
-    { "src": "/images/experiences/photo-05.jpg", "alt": "Disco Devli en costume boule à facettes" },
-    { "src": "/images/experiences/photo-03.jpg", "alt": "Disco Devli en veste à carreaux avec un joueur" },
-    { "src": "/images/experiences/photo-04.jpg", "alt": "Cast sur une scène esport" },
-    { "src": "/images/experiences/photo-06.jpg", "alt": "Animation devant un écran de jeu" },
-    { "src": "/images/experiences/photo-07.jpg", "alt": "Disco Devli à la Paris Games Week" },
-    { "src": "/images/experiences/photo-10.jpg", "alt": "Disco Devli en costume disco" },
-    { "src": "/images/experiences/photo-09.jpg", "alt": "Disco Devli au micro sur scène" },
-    { "src": "/images/experiences/photo-08.jpg", "alt": "Disco Devli avec un trophée" },
-    { "src": "/images/experiences/photo-12.jpg", "alt": "Animation sur scène", "credit": "Soriya Thach (CC BY-NC-ND 4.0)" },
-    { "src": "/images/experiences/photo-13.jpg", "alt": "Disco Devli dans un fauteuil au micro", "credit": "Soriya Thach (CC BY-NC-ND 4.0)" },
-    { "src": "/images/experiences/photo-11.jpg", "alt": "Cast en costume sous la fumée" },
-    { "src": "/images/experiences/photo-14.jpg", "alt": "Disco Devli en scène" }
+    { "src": "/images/ronds/photo-01.jpg", "alt": "Disco Devli sur la scène de la Gamers Assembly" },
+    { "src": "/images/ronds/photo-02.jpg", "alt": "Disco Devli au micro sous les projecteurs" },
+    { "src": "/images/ronds/photo-05.jpg", "alt": "Disco Devli en costume boule à facettes" },
+    { "src": "/images/ronds/photo-03.jpg", "alt": "Disco Devli en veste à carreaux avec un joueur" },
+    { "src": "/images/ronds/photo-04.jpg", "alt": "Cast sur une scène esport" },
+    { "src": "/images/ronds/photo-06.jpg", "alt": "Animation devant un écran de jeu" },
+    { "src": "/images/ronds/photo-07.jpg", "alt": "Disco Devli à la Paris Games Week" },
+    { "src": "/images/ronds/photo-10.jpg", "alt": "Disco Devli en costume disco" },
+    { "src": "/images/ronds/photo-09.jpg", "alt": "Disco Devli au micro sur scène" },
+    { "src": "/images/ronds/photo-08.jpg", "alt": "Disco Devli avec un trophée" },
+    { "src": "/images/ronds/photo-11.jpg", "alt": "Cast en costume sous la fumée" },
+    { "src": "/images/ronds/photo-14.jpg", "alt": "Disco Devli en scène" }
   ]
 }

@@ -3,15 +3,17 @@ import Reveal from "./Reveal";
 
 type Photo = { src: string; alt: string; credit?: string };
 
+// Photos rondes "souvenir", légèrement décalées pour un effet vivant
 export default function Galerie({ photos }: { photos: Photo[] }) {
   return (
-    <Reveal className="columns-2 gap-4 md:columns-3 lg:columns-4">
-      {photos.map((p) => (
-        <figure key={p.src} className="group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10">
-          <Image src={p.src} alt={p.alt} width={800} height={1000} sizes="(max-width:768px) 50vw, 25vw"
-            className="h-auto w-full transition-transform duration-700 group-hover:scale-110" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-rouge/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-          {p.credit && <figcaption className="absolute bottom-1 right-2 text-[10px] text-white/70">© {p.credit}</figcaption>}
+    <Reveal className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+      {photos.map((p, i) => (
+        <figure key={p.src} className={i % 2 ? "sm:translate-y-10" : ""}>
+          <div className="bulle-souvenir" style={{ animationDelay: `${i * -0.6}s` }}>
+            <Image src={p.src} alt={p.alt} width={400} height={400} sizes="(max-width:640px) 45vw, 25vw"
+              className="aspect-square w-full rounded-full object-cover" />
+          </div>
+          {p.credit && <figcaption className="mt-2 text-center text-[10px] text-white/60">© {p.credit}</figcaption>}
         </figure>
       ))}
     </Reveal>

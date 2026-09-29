@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
-import { lancerPaillettes } from "@/lib/paillettes";
+import { grandeFete } from "@/lib/paillettes";
+import { debloquerSon, jouerSonDisco } from "@/lib/sonDisco";
 import site from "@/content/site.json";
 
 // Porte d'entrée : on clique la boule du logo -> paillettes, musique, puis le site apparaît en douceur.
@@ -26,13 +27,17 @@ export default function Intro() {
     entre.current = true;
     window.dispatchEvent(new Event("entree-site")); // lance la musique (dans le clic, sinon bloqué par le navigateur)
 
+    debloquerSon();
+    jouerSonDisco();
     const r = boule.current!.getBoundingClientRect();
-    lancerPaillettes(r.left + r.width / 2, r.top + r.height / 2);
-    setTimeout(() => lancerPaillettes(innerWidth * 0.15, innerHeight * 0.3, 120), 150);
-    setTimeout(() => lancerPaillettes(innerWidth * 0.85, innerHeight * 0.3, 120), 300);
+    grandeFete(r.left + r.width / 2, r.top + r.height / 2);
 
     const main = document.querySelector("main");
-    gsap.timeline({ onComplete: () => { document.documentElement.style.overflow = ""; setVisible(false); } })
+    gsap.timeline({ onComplete: () => {
+      document.documentElement.style.overflow = "";
+      setVisible(false);
+      window.dispatchEvent(new Event("site-visible")); // lance l'apparition des photos de l'accueil
+    } })
       .to(boule.current, { scale: 1.6, rotate: 360, duration: 0.6, ease: "back.in(1.5)" })
       .to(textes.current, { opacity: 0, y: 20, duration: 0.4 }, "<")
       .to(boule.current, { scale: 0, opacity: 0, duration: 0.35 })
