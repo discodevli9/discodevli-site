@@ -17,6 +17,16 @@ export default function LecteurMusique() {
 
   useEffect(() => {
     if (!playlist) return;
+    let demandee = false, pret = false;
+    const demarrer = () => {
+      const p = lecteur.current;
+      if (!pret) { demandee = true; return; }
+      p.unMute(); p.setVolume(25);
+      const n = p.getPlaylist()?.length ?? 1;
+      p.playVideoAt(Math.floor(Math.random() * n));
+    };
+    // Déclenché par le clic sur la boule de l'intro
+    window.addEventListener("entree-site", demarrer);
     const creer = () => {
       lecteur.current = new window.YT.Player(cible.current, {
         width: 200, height: 200,
@@ -25,14 +35,8 @@ export default function LecteurMusique() {
           onReady: (e: any) => {
             e.target.setShuffle(true);
             e.target.setVolume(25);
-            const demarrer = () => {
-              const n = e.target.getPlaylist()?.length ?? 1;
-              e.target.playVideoAt(Math.floor(Math.random() * n));
-              window.removeEventListener("pointerdown", demarrer);
-              window.removeEventListener("keydown", demarrer);
-            };
-            window.addEventListener("pointerdown", demarrer);
-            window.addEventListener("keydown", demarrer);
+            pret = true;
+            if (demandee) demarrer();
           },
           onStateChange: (e: any) => setEnLecture(e.data === 1),
         },
@@ -45,7 +49,7 @@ export default function LecteurMusique() {
       s.src = "https://www.youtube.com/iframe_api";
       document.body.appendChild(s);
     }
-    return () => lecteur.current?.destroy?.();
+    return () => { window.removeEventListener("entree-site", demarrer); lecteur.current?.destroy?.(); };
   }, [playlist]);
 
   if (!playlist) return null;

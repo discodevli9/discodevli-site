@@ -1,7 +1,11 @@
 {
   "nom": "Disco Devli",
   "pseudo": "discodevli17",
-  "playlistYoutube": "",
+  "playlistYoutube": "PLZLRyTK846nk",
+  "intro": {
+    "question": "Êtes-vous prêt(e) pour l'expérience de divertissement ultime ?",
+    "consigne": "Clique sur la boule pour entrer"
+  },
   "navigation": [
     { "label": "Accueil", "href": "/" },
     { "label": "Services", "href": "/services" },
