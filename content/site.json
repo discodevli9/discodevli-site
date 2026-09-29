@@ -1,0 +1,15 @@
+{
+  "nom": "Disco Devli",
+  "pseudo": "discodevli17",
+  "navigation": [
+    { "label": "Accueil", "href": "/" },
+    { "label": "Services", "href": "/services" },
+    { "label": "Expériences", "href": "/experiences" },
+    { "label": "Boutique", "href": "/boutique" },
+    { "label": "Partenaires", "href": "/partenaires" },
+    { "label": "Mes réseaux", "href": "/reseaux" },
+    { "label": "Live", "href": "/live" },
+    { "label": "Me contacter", "href": "/contact" }
+  ],
+  "marquee": ["Cast Overwatch", "Animation de scène", "Salons", "Esport", "Séminaires", "Stands"]
+}

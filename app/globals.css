@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noir: #07070a;
+  --color-noir-2: #111116;
+  --color-rouge: #e10600;
+  --color-rouge-vif: #ff2a1f;
+  --color-or: #d4af37;
+  --color-or-clair: #f5d97a;
+  --color-argent: #c9ccd3;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html { background: var(--color-noir); color: #f3f3f5; }
+body { font-family: var(--font-sans); min-height: 100vh; overflow-x: hidden; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+.titre-or {
+  font-family: var(--font-display);
+  background: linear-gradient(180deg, var(--color-or-clair), var(--color-or) 55%, #8a6a12);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.titre-argent {
+  font-family: var(--font-display);
+  background: linear-gradient(180deg, #fff, var(--color-argent) 50%, #6b6e75);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.glow-rouge { transition: box-shadow .3s, transform .3s; }
+.glow-rouge:hover { box-shadow: 0 0 24px rgba(225, 6, 0, .6); transform: translateY(-2px); }
+.glow-or:hover { box-shadow: 0 0 24px rgba(212, 175, 55, .55); }
+
+/* Marquee */
+@keyframes defile { to { transform: translateX(-50%); } }
+.marquee-piste { display: flex; width: max-content; animation: defile 30s linear infinite; }
+.marquee:hover .marquee-piste { animation-play-state: paused; }
+
+/* Reflets disco en fond */
+@keyframes reflets { to { background-position: 400px 300px, -300px 500px; } }
+.fond-reflets {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.12) 1px, transparent 2px),
+    radial-gradient(circle, rgba(212,175,55,.12) 1px, transparent 2px);
+  background-size: 90px 90px, 140px 140px;
+  animation: reflets 40s linear infinite;
+}
+
+/* Curseur perso : desktop seulement */
+.curseur { display: none; }
+@media (hover: hover) and (pointer: fine) { .curseur { display: block; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

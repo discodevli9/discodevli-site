@@ -1,0 +1,32 @@
+{
+  "_info": "Ordre = ordre d'affichage dans la barre qui défile (du plus connu au moins connu).",
+  "partenaires": [
+    { "nom": "Disney", "logo": "5.disney-logo-png_seeklogo-41972.png" },
+    { "nom": "Netflix", "logo": "1. netflix.svg" },
+    { "nom": "LEGO", "logo": "3.LEGO-Logo.png" },
+    { "nom": "Marvel (Hasbro)", "logo": "19-193581_hasbro-marvel-logo-hd-png-download.png" },
+    { "nom": "Warner Bros. Games", "logo": "2.Warner_Bros._Games.svg" },
+    { "nom": "Ubisoft", "logo": "4.Ubisoft_logo.svg" },
+    { "nom": "Blizzard", "logo": "5.Blizzard_Entertainment_Logo_2015.svg" },
+    { "nom": "Hasbro", "logo": "8.Hasbro_logo.svg.webp" },
+    { "nom": "Mattel", "logo": "6.Mattel_logo.svg.webp" },
+    { "nom": "Nerf", "logo": "Nerf_orange_logo.png" },
+    { "nom": "Play-Doh", "logo": "play-doh-logo-png_seeklogo-212021.png" },
+    { "nom": "Magic: The Gathering", "logo": "Magic-The-Gathering-logo - Copie.png" },
+    { "nom": "Ravensburger", "logo": "7.Ravensburger_logo.svg.webp" },
+    { "nom": "Paris Games Week", "logo": "Paris_Games_Week_(2025)_Logo.png" },
+    { "nom": "Espot Paris", "logo": ".espot-logo-hq.png" },
+    { "nom": "Eno Events", "logo": "logo-eno-events-carre.png" },
+    { "nom": "Japan Expo", "logo": "Japan_Expo_2022.png" },
+    { "nom": "ADN", "logo": ".ADN_Logo_2016.png" },
+    { "nom": "ZURU", "logo": "ZURU_Logo_RGB.png" },
+    { "nom": "Alpha Group", "logo": "Fichier-7alpha.webp" },
+    { "nom": "Erazer", "logo": "Erazer.png" },
+    { "nom": "Octogone Gaming", "logo": "image04 - Copie.png" },
+    { "nom": "Warning Up", "logo": "Warning_Up_Logo.jpg" },
+    { "nom": "The Node GG", "logo": "NsBl7HzU_400x400.jpg" },
+    { "nom": "Eleven Esport", "logo": "images.png" },
+    { "nom": "Holiday Geek Cup", "logo": "images.jpg" },
+    { "nom": "HADO", "logo": "images (1) - Copie.jpg" }
+  ]
+}
