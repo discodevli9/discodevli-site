@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import HeroBoule from "@/components/HeroBoule";
+import MosaiqueHero from "@/components/MosaiqueHero";
 import Reveal from "@/components/Reveal";
 import MiniBoule from "@/components/MiniBoule";
 import BarreMarques from "@/components/BarreMarques";
@@ -29,7 +29,7 @@ export default function Accueil() {
           <BarreMarques />
         </div>
         <div className="order-1 flex justify-center lg:order-2">
-          <HeroBoule />
+          <MosaiqueHero photos={accueil.galerie} mascotte={accueil.mascotte} />
         </div>
       </section>
 

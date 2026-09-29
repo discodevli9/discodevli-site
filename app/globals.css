@@ -70,6 +70,23 @@ html.lenis, html.lenis body { height: auto; }
 .mascotte { animation: danse 1.6s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(225,6,0,.4)); }
 .intro-rayons { background: repeating-conic-gradient(rgba(245,217,122,.35) 0 6deg, transparent 6deg 18deg); mask-image: radial-gradient(circle, #000 20%, transparent 70%); }
 
+/* Photos de la mosaïque d'accueil */
+@keyframes apparition { from { opacity: 0; transform: scale(1.12); } }
+.apparition-photo { animation: apparition 1s ease-out; }
+
+/* Boule attrapable + illumination du site */
+@keyframes balance { 50% { transform: rotate(-12deg) translateY(-4px); } }
+.boule-balance { animation: balance 2s ease-in-out infinite; }
+.illumination { opacity: 0; transition: opacity .35s; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle 260px at var(--lumiere-x, 50%) var(--lumiere-y, 50%), rgba(255,255,255,.35), rgba(245,217,122,.15) 45%, transparent 70%),
+    radial-gradient(circle, rgba(255,255,255,.9) 1.5px, transparent 3px) 0 0 / 70px 70px,
+    radial-gradient(circle, rgba(245,217,122,.8) 1.5px, transparent 3px) 35px 20px / 110px 110px,
+    radial-gradient(circle, rgba(255,42,31,.7) 1.5px, transparent 3px) 10px 50px / 150px 150px; }
+.site-illumine .illumination { opacity: 1; animation: reflets-vifs 6s linear infinite; }
+@keyframes reflets-vifs { to { background-position: 0 0, 420px 180px, -300px 400px, 200px -260px; } }
+.site-illumine .titre-disco { animation-duration: .8s; }
+
 /* Logo boule à facettes */
 @keyframes halo { 50% { opacity: .9; transform: scale(1.15); } }
 .logo-halo { background: radial-gradient(circle, rgba(245,217,122,.55), rgba(225,6,0,.2) 55%, transparent 70%); opacity: .5; animation: halo 2.4s ease-in-out infinite; }

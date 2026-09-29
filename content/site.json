@@ -1,6 +1,7 @@
 {
   "nom": "Disco Devli",
   "pseudo": "discodevli17",
+  "playlistYoutube": "",
   "navigation": [
     { "label": "Accueil", "href": "/" },
     { "label": "Services", "href": "/services" },
