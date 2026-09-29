@@ -4,7 +4,8 @@
   "playlistYoutube": "PLZLRyTK846nk",
   "intro": {
     "question": "Êtes-vous prêt(e) pour l'expérience de divertissement ultime ?",
-    "consigne": "Clique sur la boule pour entrer"
+    "consigne": "Clique sur la porte pour entrer",
+    "logoStudio": ""
   },
   "navigation": [
     { "label": "Accueil", "href": "/" },

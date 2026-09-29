@@ -61,36 +61,3 @@ export function lancerPaillettes(x: number, y: number, nombre = 200, angle = 0, 
     });
   }
 }
-
-// Flash lumineux plein écran
-function flash(couleur: string, delai: number) {
-  setTimeout(() => {
-    const f = document.createElement("div");
-    f.style.cssText = `position:fixed;inset:0;z-index:299;pointer-events:none;background:radial-gradient(circle,${couleur},transparent 75%);opacity:.85;transition:opacity .35s`;
-    document.body.appendChild(f);
-    requestAnimationFrame(() => requestAnimationFrame(() => (f.style.opacity = "0")));
-    setTimeout(() => f.remove(), 400);
-  }, delai);
-}
-
-// Le grand spectacle de l'entrée : explosion centrale, canons, pluie et flashs
-export function grandeFete(x = innerWidth / 2, y = innerHeight / 2) {
-  if (calme()) return;
-  const W = innerWidth, H = innerHeight, haut = -Math.PI / 2;
-  lancerPaillettes(x, y, 350, 0, Math.PI * 2, 22);
-  flash("rgba(255,255,255,.95)", 0);
-  flash("rgba(245,217,122,.8)", 180);
-  flash("rgba(255,42,31,.6)", 380);
-  flash("rgba(255,255,255,.7)", 620);
-  // canons dans les coins bas
-  [0, 250, 500, 800].forEach((d) => setTimeout(() => {
-    lancerPaillettes(0, H, 120, haut + 0.55, 0.6, 30);
-    lancerPaillettes(W, H, 120, haut - 0.55, 0.6, 30);
-  }, d));
-  // bouquets un peu partout
-  [150, 350, 550, 750, 950].forEach((d, i) => setTimeout(() => {
-    lancerPaillettes(W * (0.15 + 0.175 * i), H * (0.2 + Math.random() * 0.3), 90, 0, Math.PI * 2, 12);
-  }, d));
-  // pluie depuis le haut
-  setTimeout(() => { for (let i = 0; i < 12; i++) lancerPaillettes((W / 12) * (i + 0.5), -10, 20, Math.PI / 2, 0.8, 4); }, 400);
-}

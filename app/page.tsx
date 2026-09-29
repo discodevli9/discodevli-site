@@ -28,7 +28,7 @@ export default function Accueil() {
           <BarreMarques />
         </div>
         <div className="order-1 flex justify-center lg:order-2">
-          <SceneAccueil moi={accueil.moi} souvenirs={accueil.galerie} mascotte={accueil.mascotte} />
+          <SceneAccueil moi={accueil.moi} photos={accueil.galerie} mascotte={accueil.mascotte} />
         </div>
       </section>
 
