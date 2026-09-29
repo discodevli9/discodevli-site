@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import site from "@/content/site.json";
+import LogoDisco from "./LogoDisco";
 
 export default function Nav() {
   const chemin = usePathname();
@@ -12,7 +13,7 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-noir/80 backdrop-blur">
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
-        <Link href="/" className="titre-or text-2xl tracking-wide">{site.nom.toUpperCase()}</Link>
+        <LogoDisco nom={site.nom} />
 
         <button className="lg:hidden text-argent" onClick={() => setOuvert(!ouvert)} aria-label="Menu">
           {ouvert ? "✕" : "☰"}
