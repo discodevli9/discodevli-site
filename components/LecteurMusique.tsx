@@ -17,33 +17,23 @@ export default function LecteurMusique() {
 
   useEffect(() => {
     if (!playlist) return;
-    let demandee = false, pret = false, lancee = false, dedans = false;
+    let demandee = false, pret = false;
     let rampe: ReturnType<typeof setInterval> | undefined;
-    const demarrer = () => {
+    // Lancé par l'intro à la fin du jingle : musique au hasard, le volume monte doucement jusqu'à 25 %
+    const entree = () => {
       const p = lecteur.current;
       if (!pret) { demandee = true; return; }
-      p.unMute();
-      if (!lancee) {
-        lancee = true;
-        p.setVolume(dedans ? 0 : 4); // dehors : très bas, comme à travers les murs
-        const n = p.getPlaylist()?.length ?? 1;
-        p.playVideoAt(Math.floor(Math.random() * n));
-      }
-      if (dedans) {
-        // on entre : le son monte progressivement jusqu'à 25 %
-        let v = 4;
-        clearInterval(rampe);
-        rampe = setInterval(() => {
-          v = Math.min(25, v + 1);
-          p.setVolume(v); setVolume(v);
-          if (v >= 25) clearInterval(rampe);
-        }, 140);
-      }
+      p.unMute(); p.setVolume(0);
+      const n = p.getPlaylist()?.length ?? 1;
+      p.playVideoAt(Math.floor(Math.random() * n));
+      let v = 0;
+      clearInterval(rampe);
+      rampe = setInterval(() => {
+        v = Math.min(25, v + 1);
+        p.setVolume(v); setVolume(v);
+        if (v >= 25) clearInterval(rampe);
+      }, 120);
     };
-    const dehors = () => demarrer();
-    const entree = () => { dedans = true; demarrer(); };
-    // Déclenchés par l'intro : premier clic dans la rue, puis clic sur la porte
-    window.addEventListener("ambiance-rue", dehors);
     window.addEventListener("entree-site", entree);
     const creer = () => {
       if (!cible.current) return;
@@ -57,7 +47,7 @@ export default function LecteurMusique() {
             e.target.setShuffle(true);
             e.target.setVolume(25);
             pret = true;
-            if (demandee) demarrer();
+            if (demandee) entree();
           },
           onStateChange: (e: any) => setEnLecture(e.data === 1),
         },
@@ -72,7 +62,6 @@ export default function LecteurMusique() {
     }
     return () => {
       clearInterval(rampe);
-      window.removeEventListener("ambiance-rue", dehors);
       window.removeEventListener("entree-site", entree);
       lecteur.current?.destroy?.();
     };

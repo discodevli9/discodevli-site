@@ -3,7 +3,8 @@
 - [x] Logos partenaires (a_trier/)
 - [x] Photo principale, photos d'expériences
 - [ ] Infos des expériences : titre, date, lieu, description (tu pourras les saisir dans /admin)
-- [ ] Logo "Studio 17" (PNG fond transparent) dans a_trier\Studio 17
+- [x] Logo "Studio 17"
+- [ ] (Optionnel) Son réel de foule qui parle anglais, libre de droits : public\sons\foule.mp3
 - [ ] Description + logo de l'évènement pour chaque photo (content/accueil.json ou /admin)
 - [x] Lien de ta playlist YouTube Music (elle doit être "Publique" ou "Non répertoriée")
 - [ ] Nom complet du photographe de la photo principale ("Adrien C…")
