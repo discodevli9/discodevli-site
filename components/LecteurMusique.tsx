@@ -74,7 +74,7 @@ export default function LecteurMusique() {
   const suivant = () => lecteur.current?.nextVideo();
 
   return (
-    <div className="fixed bottom-4 left-4 z-[65] w-[216px] rounded-2xl border border-or/40 bg-noir-2/95 p-2 shadow-[0_0_20px_rgba(212,175,55,.25)] backdrop-blur">
+    <div className="fixed bottom-4 right-4 z-[65] w-[216px] rounded-2xl border border-or/40 bg-noir-2/95 p-2 shadow-[0_0_20px_rgba(212,175,55,.25)] backdrop-blur">
       {/* Le lecteur YouTube doit rester visible (règles YouTube) : "réduire" met aussi en pause */}
       <div className={ouvert ? "overflow-hidden rounded-xl" : "hidden"}><div ref={cible} /></div>
       <div className="mt-2 flex items-center gap-2 text-argent">

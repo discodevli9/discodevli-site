@@ -65,7 +65,8 @@ html.lenis, html.lenis body { height: auto; }
   animation: brille 3s linear infinite;
   filter: drop-shadow(0 0 10px rgba(255,255,255,.25));
 }
-.marquee-lente { animation-duration: 60s; }
+.marquee-lente { animation-duration: 45s; }
+.marquee-inverse { animation-direction: reverse; }
 @keyframes danse { 50% { transform: rotate(6deg) translateY(-6px); } }
 .mascotte { animation: danse 1.6s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(225,6,0,.4)); }
 .intro-rayons { background: repeating-conic-gradient(rgba(245,217,122,.35) 0 6deg, transparent 6deg 18deg); mask-image: radial-gradient(circle, #000 20%, transparent 70%); }
@@ -132,15 +133,25 @@ html.lenis, html.lenis body { height: auto; }
 .rue-personne.rang-fond { fill: #1b1b1c; filter: blur(1.6px) drop-shadow(0 0 3px rgba(255,235,200,.25)); }
 @keyframes attente { 50% { translate: 0 -1.5px; rotate: .6deg; } }
 .rue-personne { animation: attente 4.5s ease-in-out infinite; }
-.rue-porte { border: 5px solid #5b5b5b; box-shadow: 0 0 0 2px #1a1a1a, 0 0 40px rgba(255,220,170,.15); }
+/* Double porte prestige : encadrement laiton poli, battants laqués noirs, verre fumé, motif art déco */
+.rue-porte { border: 7px solid transparent; border-image: linear-gradient(135deg, #6d520c, #f5d97a 30%, #a8841f 55%, #fff1b8 75%, #6d520c) 1;
+  box-shadow: 0 0 0 2px #0a0a0a, 0 0 50px rgba(255,215,140,.22); }
+.rue-porte:hover { box-shadow: 0 0 0 2px #0a0a0a, 0 0 80px rgba(255,215,140,.45); }
+.rue-battant { backface-visibility: hidden;
+  background: linear-gradient(160deg, #1d1d20, #050506 55%, #111113);
+  box-shadow: inset 0 0 0 3px #b8962e, inset 0 0 0 5px #0a0a0a, inset 0 0 0 6px rgba(245,217,122,.35); }
 /* verre fumé : on devine le site derrière, légèrement flou */
-.rue-battant { transform-style: preserve-3d; backface-visibility: hidden; border: 4px solid #6a6a6a;
-  -webkit-backdrop-filter: blur(5px) brightness(.55) saturate(.8); backdrop-filter: blur(5px) brightness(.55) saturate(.8);
-  background: linear-gradient(115deg, rgba(255,255,255,.14) 10%, rgba(255,255,255,.03) 30%, rgba(20,20,25,.35) 60%); }
-.rue-poignee { position: absolute; top: 48%; width: 5px; height: 26%; border-radius: 3px; background: linear-gradient(90deg, #777, #eee, #777); }
-.rue-logo-porte { transition: transform .4s, filter .4s; filter: drop-shadow(0 0 10px rgba(255,255,255,.35)); }
-.rue-porte:hover .rue-logo-porte { transform: translateX(-50%) scale(1.08); filter: drop-shadow(0 0 22px rgba(255,255,255,.85)); }
-.rue-porte:hover { box-shadow: 0 0 0 2px #1a1a1a, 0 0 60px rgba(255,220,170,.35); }
+.rue-vitre { border: 3px solid #c9a53a;
+  -webkit-backdrop-filter: blur(5px) brightness(.5) saturate(.85); backdrop-filter: blur(5px) brightness(.5) saturate(.85);
+  background: linear-gradient(115deg, rgba(255,255,255,.16) 8%, rgba(255,255,255,.03) 28%, rgba(10,10,14,.35) 60%); }
+.rue-deco { background:
+  repeating-conic-gradient(from -90deg at 50% 100%, #d4af37 0 3deg, transparent 3deg 15deg);
+  -webkit-mask: radial-gradient(circle at 50% 100%, #000 70%, transparent 71%); mask: radial-gradient(circle at 50% 100%, #000 70%, transparent 71%);
+  border-bottom: 2px solid #d4af37; opacity: .9; }
+.rue-barre { width: 7px; border-radius: 4px; background: linear-gradient(90deg, #6d520c, #fff1b8 45%, #a8841f);
+  box-shadow: 0 0 8px rgba(245,217,122,.4); }
+.rue-logo-porte { transition: filter .4s; filter: drop-shadow(0 0 8px rgba(255,255,255,.4)); }
+.rue-porte:hover .rue-logo-porte { filter: drop-shadow(0 0 18px rgba(255,255,255,.9)); }
 @keyframes grain { 0% { transform: translate(0,0); } 25% { transform: translate(-3%,2%); } 50% { transform: translate(2%,-3%); } 75% { transform: translate(-2%,-1%); } }
 .rue-grain { inset: -10%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .14; mix-blend-mode: overlay; animation: grain .6s steps(4) infinite; }
 .rue-vignette { background: radial-gradient(ellipse at 50% 60%, transparent 45%, rgba(0,0,0,.7) 100%); }

@@ -38,7 +38,7 @@ export default function BouleAttrapable() {
         aria-label="Attrape la boule à facettes pour illuminer le site"
         onPointerDown={prendre} onPointerMove={bouger} onPointerUp={lacher} onPointerCancel={lacher}
         className={`boule-attrapable fixed z-[70] h-16 w-16 -translate-x-1/2 -translate-y-1/2 touch-none select-none ${tenue ? "cursor-grabbing scale-125" : "cursor-grab"}`}
-        style={pos ? { left: pos.x, top: pos.y } : { right: 8, bottom: 96 }}
+        style={pos ? { left: pos.x, top: pos.y } : { right: 24, bottom: 270 }}
       >
         <span className="logo-halo absolute inset-0 rounded-full" />
         <Image src="/images/logo-boule.png" alt="" width={64} height={64} draggable={false}

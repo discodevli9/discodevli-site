@@ -8,7 +8,7 @@ import { jouerApparition } from "@/lib/sonDisco";
 declare global { interface Window { __siteVisible?: boolean } }
 
 // Moi en grand + mur de photos (la priorité), qui apparaissent après l'entrée
-export default function SceneAccueil({ moi, photos }: { moi: Photo; photos: Photo[] }) {
+export default function SceneAccueil({ moi, photos, children }: { moi: Photo; photos: Photo[]; children: React.ReactNode }) {
   const scene = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,10 +29,14 @@ export default function SceneAccueil({ moi, photos }: { moi: Photo; photos: Phot
   }, []);
 
   return (
-    <div ref={scene} className="grid items-start gap-4 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)]">
-      <div className="scene-moi relative mx-auto h-[60vh] w-full md:sticky md:top-24 md:h-[calc(100vh-7rem)]">
-        <Image src={moi.src} alt={moi.alt} fill priority sizes="(max-width:768px) 60vw, 25vw"
-          className="object-contain object-bottom drop-shadow-[0_0_35px_rgba(225,6,0,.45)]" />
+    <div ref={scene} className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)]">
+      {/* Textes + silhouette collés ensemble : ils restent côte à côte quel que soit le zoom */}
+      <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-end lg:sticky lg:top-24">
+        <div className="min-w-0 flex-1">{children}</div>
+        <div className="scene-moi relative aspect-[449/1200] w-1/2 shrink-0 sm:w-[36%]">
+          <Image src={moi.src} alt={moi.alt} fill priority sizes="(max-width:640px) 50vw, 20vw"
+            className="object-contain object-bottom drop-shadow-[0_0_35px_rgba(225,6,0,.45)]" />
+        </div>
       </div>
       <div className="scene-mur [perspective:1200px]">
         <Galerie photos={photos} colonnes="columns-2 lg:columns-3" sizes="(max-width:768px) 50vw, 20vw" />

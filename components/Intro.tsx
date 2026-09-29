@@ -73,8 +73,9 @@ export default function Intro() {
     if (entre.current) return;
     entre.current = true;
     debloquerSon();
-    // applaudissements + jingle ; la playlist démarre à la fin du jingle
-    entrerDansLeClub(() => window.dispatchEvent(new Event("entree-site")));
+    // applaudissements + jingle, et la playlist démarre 2 secondes après le clic
+    entrerDansLeClub(() => {});
+    setTimeout(() => window.dispatchEvent(new Event("entree-site")), 2000);
 
     const fin = () => {
       document.documentElement.style.overflow = "";
@@ -85,14 +86,18 @@ export default function Intro() {
 
     gsap.killTweensOf(monde.current);
     const gens = file.current!.querySelectorAll(".rue-personne");
+    // Zoom centré sur l'ouverture de la porte, jusqu'à ce qu'elle remplisse l'écran : on est alors dans le site
+    const p = porte.current!;
+    const cx = p.offsetLeft + p.offsetWidth / 2, cy = p.offsetTop + p.offsetHeight / 2;
+    const zoom = Math.max(innerWidth / p.offsetWidth, innerHeight / p.offsetHeight) * 1.15;
+    gsap.set(monde.current, { scale: 1, transformOrigin: `${cx}px ${cy}px` });
     gsap.timeline({ onComplete: fin })
       .to(textes.current, { opacity: 0, duration: 0.4 })
       .to(gens, { y: -14, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 3, stagger: { each: 0.04, from: "random" } }, 0)
       .to(porteG.current, { rotateY: -100, duration: 1.3, ease: "power3.inOut" }, 0.5)
       .to(porteD.current, { rotateY: 100, duration: 1.3, ease: "power3.inOut" }, 0.5)
       .to(decor.current, { filter: "grayscale(0) contrast(1.05) brightness(1)", duration: 1.2 }, 0.6)
-      .to(monde.current, { scale: 8, duration: 1.7, ease: "power3.in" }, 1.4) // on passe la porte
-      .to(racine.current, { opacity: 0, duration: 0.5 }, 2.8);
+      .to(monde.current, { scale: zoom, duration: 1.5, ease: "power3.in" }, 1.5); // on passe la porte, sans fondu
   };
 
   if (!visible) return null;
@@ -141,14 +146,21 @@ export default function Intro() {
           <div className="rue-grain pointer-events-none absolute inset-0" />
         </div>
 
-        {/* Porte vitrée fumée (floutée) : le site se devine derrière */}
+        {/* Double porte prestige : laiton, laque noire, verre fumé (le site se devine derrière), boule coupée en deux */}
         <button ref={porte} onClick={entrer} aria-label="Ouvrir la porte et entrer sur le site"
-          className="rue-porte group absolute bottom-[16%] left-[calc(50%-max(90px,8vw))] h-[26%] w-[max(180px,16vw)] cursor-pointer [perspective:900px]">
-          <div ref={porteG} className="rue-battant absolute inset-y-0 left-0 w-1/2 origin-left"><span className="rue-poignee right-[8%]" /></div>
-          <div ref={porteD} className="rue-battant absolute inset-y-0 right-0 w-1/2 origin-right"><span className="rue-poignee left-[8%]" /></div>
-          <span className="rue-logo-porte absolute left-1/2 top-[12%] block w-[26%] -translate-x-1/2">
-            <Image src="/images/logo-boule.png" alt="" width={100} height={100} className="aspect-square w-full rounded-full bg-argent/90 p-0.5" />
-          </span>
+          className="rue-porte group absolute bottom-[16%] left-[calc(50%-max(100px,9vw))] h-[30%] w-[max(200px,18vw)] cursor-pointer [perspective:1000px]">
+          {(["g", "d"] as const).map((c) => (
+            <div key={c} ref={c === "g" ? porteG : porteD}
+              className={`rue-battant absolute inset-y-0 w-1/2 ${c === "g" ? "left-0 origin-left" : "right-0 origin-right"}`}>
+              <div className="rue-vitre absolute inset-[9%_11%_9%_11%]" />
+              <div className="rue-deco absolute inset-x-[11%] top-[9%] h-[14%]" />
+              <span className={`rue-barre absolute top-[34%] h-[40%] ${c === "g" ? "right-[5%]" : "left-[5%]"}`} />
+              <span className={`absolute top-[46%] block aspect-[1/2] w-[34%] -translate-y-1/2 overflow-hidden ${c === "g" ? "right-0" : "left-0"}`}>
+                <Image src="/images/logo-boule.png" alt="" width={120} height={120}
+                  className={`rue-logo-porte absolute top-0 h-full w-[200%] max-w-none rounded-full bg-argent p-0.5 ${c === "g" ? "left-0" : "right-0"}`} />
+              </span>
+            </div>
+          ))}
         </button>
         <div className="rue-vignette pointer-events-none absolute inset-0" />
       </div>

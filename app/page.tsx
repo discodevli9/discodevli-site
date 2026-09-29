@@ -11,17 +11,14 @@ export default function Page() {
   return (
     <>
       <section id="accueil" className="relative mx-auto max-w-[1500px] px-4 pb-10 pt-8">
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)]">
-          <div className="lg:sticky lg:top-28">
-            <p className="text-sm uppercase tracking-[0.3em] text-rouge-vif">{accueil.surtitre}</p>
-            <h1 className="titre-disco mt-3 text-6xl uppercase leading-none md:text-7xl">{accueil.titre}</h1>
-            <p className="mt-6 text-lg leading-relaxed text-argent">{accueil.texte}</p>
-            <BoutonsAccueil contact={accueil.boutonContact} services={accueil.boutonServices} />
-          </div>
-          <SceneAccueil moi={accueil.moi} photos={accueil.galerie} />
-        </div>
-        <p className="mt-12 text-xs uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
-        <BarreMarques />
+        <SceneAccueil moi={accueil.moi} photos={accueil.galerie}>
+          <p className="text-xs uppercase tracking-[0.25em] text-rouge-vif md:text-sm">{accueil.surtitre}</p>
+          <h1 className="titre-disco mt-3 text-6xl uppercase leading-none md:text-7xl">{accueil.titre}</h1>
+          <p className="mt-6 leading-relaxed text-argent md:text-lg">{accueil.texte}</p>
+          <BoutonsAccueil contact={accueil.boutonContact} services={accueil.boutonServices} />
+          <p className="mt-8 text-xs uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
+          <BarreMarques />
+        </SceneAccueil>
       </section>
 
       {bientot.map((l) => (

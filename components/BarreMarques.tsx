@@ -1,19 +1,33 @@
 import Image from "next/image";
 import data from "@/content/partenaires.json";
 
-// Barre qui défile avec les logos des marques (ordre = content/partenaires.json)
-export default function BarreMarques() {
-  const liste = [...data.partenaires, ...data.partenaires];
+type Marque = { nom: string; logo: string };
+
+function Rangee({ marques, inverse }: { marques: Marque[]; inverse?: boolean }) {
+  const liste = [...marques, ...marques];
   return (
-    <div className="marquee relative overflow-hidden py-4 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-      <div className="marquee-piste marquee-lente items-center">
+    <div className="marquee overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+      <div className={`marquee-piste marquee-lente items-center ${inverse ? "marquee-inverse" : ""}`}>
         {liste.map((p, i) => (
           <div key={i} title={p.nom}
-            className="mx-3 flex h-16 w-32 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-white to-argent p-2 shadow-[0_0_12px_rgba(201,204,211,.25)] transition-transform hover:scale-110">
-            <Image src={p.logo} alt={p.nom} width={112} height={48} className="max-h-12 w-auto object-contain" />
+            className="mx-1 flex h-11 w-[88px] shrink-0 items-center justify-center rounded-md bg-gradient-to-b from-white to-argent p-1.5 transition-transform hover:scale-110">
+            <Image src={p.logo} alt={p.nom} width={80} height={36} className="max-h-8 w-auto object-contain" />
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+// Deux rangées compactes qui défilent en sens inverse : un maximum de marques visibles d'un coup d'œil
+// (ordre = content/partenaires.json, les plus connues en premier sur la rangée du haut)
+export default function BarreMarques() {
+  const m = data.partenaires;
+  const moitie = Math.ceil(m.length / 2);
+  return (
+    <div className="mt-3 flex flex-col gap-2">
+      <Rangee marques={m.slice(0, moitie)} />
+      <Rangee marques={m.slice(moitie)} inverse />
     </div>
   );
 }
