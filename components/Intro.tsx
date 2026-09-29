@@ -165,7 +165,7 @@ export default function Intro() {
         <div className="rue-vignette pointer-events-none absolute inset-0" />
       </div>
 
-      <div ref={textes} className="pointer-events-none absolute inset-x-0 top-[5vh] z-20 px-6 text-center">
+      <div ref={textes} className="rue-mur-noir pointer-events-none absolute inset-x-0 top-0 z-20 px-6 pb-5 pt-[4vh] text-center">
         <p className="titre-disco text-3xl uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,.9)] md:text-5xl">{site.intro.question}</p>
         <p className="mt-3 text-xs uppercase tracking-[0.35em] text-or drop-shadow-[0_2px_6px_rgba(0,0,0,.9)]">{site.intro.consigne}</p>
         {!sonActif && <p className="mt-2 text-[11px] uppercase tracking-[0.25em] text-white/70">🔊 Clique n&apos;importe où pour entendre la rue</p>}

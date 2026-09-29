@@ -2,6 +2,7 @@ import SceneAccueil from "@/components/SceneAccueil";
 import BarreMarques from "@/components/BarreMarques";
 import Section from "@/components/Section";
 import BoutonsAccueil from "@/components/BoutonsAccueil";
+import TexteRiche from "@/components/TexteRiche";
 import accueil from "@/content/accueil.json";
 import site from "@/content/site.json";
 
@@ -14,7 +15,7 @@ export default function Page() {
         <SceneAccueil moi={accueil.moi} photos={accueil.galerie}>
           <p className="text-xs uppercase tracking-[0.25em] text-rouge-vif md:text-sm">{accueil.surtitre}</p>
           <h1 className="titre-disco mt-3 text-6xl uppercase leading-none md:text-7xl">{accueil.titre}</h1>
-          <p className="mt-6 leading-relaxed text-argent md:text-lg">{accueil.texte}</p>
+          <div className="mt-6"><TexteRiche texte={accueil.texte} className="leading-relaxed text-argent md:text-lg" /></div>
           <BoutonsAccueil contact={accueil.boutonContact} services={accueil.boutonServices} />
           <p className="mt-8 text-xs uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
           <BarreMarques />
