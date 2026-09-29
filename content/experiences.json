@@ -1,0 +1,28 @@
+{
+  "experiences": [
+    {
+      "titre": "Exemple — Cast d'un tournoi Overwatch",
+      "date": "Mars 2025",
+      "lieu": "Poitiers",
+      "description": "Exemple à remplacer : cast physique d'un tournoi Overwatch devant le public, animation des pauses et remise des prix.",
+      "image": "/images/experiences/photo-01.jpg",
+      "lien": ""
+    },
+    {
+      "titre": "Exemple — Animation d'un stand de marque",
+      "date": "Novembre 2024",
+      "lieu": "Paris",
+      "description": "Exemple à remplacer : animation du stand d'une marque de jeux et jouets pendant tout un salon, avec jeux concours et démonstrations.",
+      "image": "/images/experiences/photo-07.jpg",
+      "lien": ""
+    },
+    {
+      "titre": "Exemple — Maître de cérémonie",
+      "date": "Mai 2024",
+      "lieu": "Lyon",
+      "description": "Exemple à remplacer : présentation d'une soirée de remise de prix, gestion du rythme de la scène et des invités.",
+      "image": "/images/experiences/photo-11.jpg",
+      "lien": ""
+    }
+  ]
+}

@@ -2,13 +2,13 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 
-export type Photo = { src: string; alt: string; largeur: number; hauteur: number; description?: string; logoEvenement?: string };
+export type Photo = { src: string; alt: string; largeur?: number | null; hauteur?: number | null; description?: string; logoEvenement?: string };
 
 // Photo à son format d'origine, sans recadrage ni bordure
 export function PhotoBrute({ p, onClick, sizes = "25vw", priority = false }: { p: Photo; onClick?: () => void; sizes?: string; priority?: boolean }) {
   return (
     <button type="button" onClick={onClick} aria-label={`Agrandir : ${p.alt}`} className="group block w-full overflow-hidden rounded-md">
-      <Image src={p.src} alt={p.alt} width={p.largeur} height={p.hauteur} sizes={sizes} priority={priority}
+      <Image src={p.src} alt={p.alt} width={p.largeur || 1200} height={p.hauteur || 800} sizes={sizes} priority={priority}
         className="h-auto w-full transition duration-500 group-hover:scale-[1.03] group-hover:brightness-110" />
     </button>
   );

@@ -27,7 +27,7 @@ Mobile-first, 60 fps, prefers-reduced-motion, 3D et vidéos en lazy-load.
 8. Contact : simple (titre, formulaire nom/email/message, liens réseaux), pas de sur-déco.
 
 ## Contenu
-Tout le contenu vient de content/ (édité via Keystatic), jamais écrit en dur dans les composants. Les fichiers déposés par l'utilisateur sont dans a_trier/.
+Tout le contenu vient de content/*.json (édité via Keystatic : /admin -> /keystatic, config keystatic.config.ts), jamais écrit en dur. Site public dans app/(site), admin dans app/keystatic. Fichiers déposés par l'utilisateur : a_trier/ (ignoré par git).
 
 À venir : onglet "Jeux" jouable hors-ligne (appli installable / PWA) — l'utilisateur en reparlera.
 Musique : option A choisie (lecteur YouTube visible 200x200 min, règles YouTube).

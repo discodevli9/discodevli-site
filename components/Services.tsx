@@ -60,10 +60,10 @@ export default function Services() {
             <p className="mt-3 leading-relaxed text-argent">{s.texte}</p>
             {/* photo d'illustration, format d'origine (pas de recadrage) */}
             <figure className="mt-auto overflow-hidden rounded-lg pt-6">
-              <Image src={s.photo.src} alt={s.titre} width={s.photo.largeur} height={s.photo.hauteur}
+              <Image src={s.photo.src} alt={s.titre} width={s.photo.largeur || 1200} height={s.photo.hauteur || 800}
                 sizes="(max-width:640px) 90vw, (max-width:1024px) 45vw, 30vw"
                 className="h-auto w-full transition-transform duration-700 group-hover:scale-105" />
-              {"credit" in s.photo && <figcaption className="mt-1 text-right text-[10px] text-white/50">© {s.photo.credit}</figcaption>}
+              {"credit" in s.photo && s.photo.credit && <figcaption className="mt-1 text-right text-[10px] text-white/50">© {s.photo.credit}</figcaption>}
             </figure>
           </article>
         ))}

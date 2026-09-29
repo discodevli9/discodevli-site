@@ -5,6 +5,8 @@ import BoutonsAccueil from "@/components/BoutonsAccueil";
 import TexteRiche from "@/components/TexteRiche";
 import Services from "@/components/Services";
 import Citation from "@/components/Citation";
+import Experiences from "@/components/Experiences";
+import Partenaires from "@/components/Partenaires";
 import { Fragment } from "react";
 import accueil from "@/content/accueil.json";
 import site from "@/content/site.json";
@@ -13,7 +15,11 @@ import site from "@/content/site.json";
 export default function Page() {
   const bientot = site.navigation.filter((l) => !["#accueil"].includes(l.href));
   // Contenu de chaque catégorie (les autres arrivent aux prochaines étapes)
-  const contenus: Record<string, React.ReactNode> = { "#services": <Services /> };
+  const contenus: Record<string, React.ReactNode> = {
+    "#services": <Services />,
+    "#experiences": <Experiences />,
+    "#partenaires": <Partenaires />,
+  };
   return (
     <>
       <section id="accueil" className="relative mx-auto max-w-[1500px] px-4 pb-10 pt-8">
