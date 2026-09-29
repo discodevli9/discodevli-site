@@ -6,73 +6,62 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import data from "@/content/experiences.json";
 import { fondLogo } from "@/lib/marques";
 
-type Experience = (typeof data.experiences)[number];
-
-// Expériences classées par année : grande année à gauche (qui reste visible), évènements à droite avec leurs logos
+// Frise chronologique horizontale, de la plus ancienne (à gauche) à la plus récente (à droite).
+// Sur ordinateur, la frise défile de gauche à droite pendant qu'on scrolle ; sur mobile, on la fait glisser au doigt.
 export default function Experiences() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const annees = data.experiences.reduce<Record<string, Experience[]>>((acc, x) => {
-    (acc[x.annee] ??= []).push(x);
-    return acc;
-  }, {});
-  const ordre = Object.keys(annees).sort((a, b) => Number(b) - Number(a));
+  const racine = useRef<HTMLDivElement>(null);
+  const zone = useRef<HTMLDivElement>(null);
+  const piste = useRef<HTMLOListElement>(null);
+  const liste = [...data.experiences].reverse();
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".experience").forEach((el) => {
-        gsap.fromTo(el, { opacity: 0, y: 30 }, {
-          opacity: 1, y: 0, duration: 0.6, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" },
-        });
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 768px)", () => {
+      const distance = () => piste.current!.scrollWidth - zone.current!.clientWidth;
+      gsap.to(piste.current, {
+        x: () => -distance(), ease: "none",
+        scrollTrigger: { trigger: racine.current, start: "top 25%", end: () => `+=${distance()}`, pin: true, pinReparent: true, scrub: 0.6, invalidateOnRefresh: true },
       });
-    }, ref);
-    return () => ctx.revert();
+    });
+    return () => mm.revert();
   }, []);
 
   return (
-    <div ref={ref}>
+    <div ref={racine}>
       <p className="text-sm uppercase tracking-[0.3em] text-or">{data.titre}</p>
-      <div className="mt-10 space-y-16">
-        {ordre.map((annee) => (
-          <section key={annee} className="grid gap-6 md:grid-cols-[180px_1fr]">
-            <h3 className="titre-disco text-6xl md:sticky md:top-28 md:self-start md:text-7xl">{annee}</h3>
-            <ol className="space-y-4 border-l border-rouge/40 pl-6">
-              {annees[annee].map((x, i) => (
-                <li key={i} className="experience group relative rounded-xl border border-white/5 bg-noir-2/70 p-5 transition-colors hover:border-rouge/60">
-                  <span aria-hidden className="absolute -left-[31px] top-7 h-3 w-3 rounded-full bg-rouge shadow-[0_0_10px_#e10600]" />
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs uppercase tracking-[0.25em] text-rouge-vif">{[x.date, x.lieu].filter(Boolean).join(" · ")}</p>
-                      <h4 className="mt-1 text-xl font-semibold text-white md:text-2xl">{x.titre}</h4>
-                      {x.role && <p className="mt-1 text-argent">{x.role}</p>}
-                      {x.description && <p className="mt-3 leading-relaxed text-argent/90">{x.description}</p>}
-                      {x.lien && (
-                        <a href={x.lien} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm uppercase tracking-wider text-or hover:text-or-clair">
-                          En savoir plus →
-                        </a>
-                      )}
-                    </div>
-                    {x.logos.length > 0 && (
-                      <div className="flex flex-wrap gap-2">
-                        {x.logos.map((l) => (
-                          <span key={l} className={`flex h-12 w-20 items-center justify-center rounded-md p-1.5 transition-transform group-hover:scale-105 ${fondLogo(l)}`}>
-                            <Image src={l} alt="" width={80} height={40} className="max-h-9 w-auto object-contain" />
-                          </span>
-                        ))}
-                      </div>
+      <div ref={zone} className="-mx-4 mt-8 overflow-x-auto px-4 pb-6 md:overflow-hidden">
+        <ol ref={piste} className="relative flex w-max gap-4 pt-10">
+          {/* la ligne de la frise */}
+          <span aria-hidden className="absolute inset-x-0 top-[1.1rem] h-px bg-gradient-to-r from-transparent via-rouge to-or" />
+          {liste.map((x, i) => {
+            const nouvelleAnnee = i === 0 || liste[i - 1].annee !== x.annee;
+            return (
+              <li key={i} className="relative w-52 shrink-0">
+                {/* repère d'année sur la ligne */}
+                {nouvelleAnnee && (
+                  <span className="titre-disco absolute -top-11 left-0 text-3xl">{x.annee}</span>
+                )}
+                <span aria-hidden className={`absolute -top-[1.35rem] left-3 rounded-full ${nouvelleAnnee ? "h-3.5 w-3.5 bg-or shadow-[0_0_12px_#d4af37]" : "h-2 w-2 bg-rouge"}`} />
+                <div className="group mt-2 h-full rounded-xl border border-white/5 bg-noir-2/80 p-4 transition hover:-translate-y-1 hover:border-rouge/60">
+                  <div className="flex h-12 items-center gap-1.5">
+                    {x.logos.length > 0 ? x.logos.slice(0, 3).map((l) => (
+                      <span key={l} className={`flex h-11 w-16 items-center justify-center rounded-md p-1 ${fondLogo(l)}`}>
+                        <Image src={l} alt="" width={64} height={36} className="max-h-8 w-auto object-contain" />
+                      </span>
+                    )) : (
+                      <span className="flex h-11 w-11 items-center justify-center rounded-md border border-or/30 text-lg text-or">✦</span>
                     )}
                   </div>
-                  {x.image && (
-                    <Image src={x.image} alt={x.titre} width={1200} height={800} sizes="(max-width:768px) 90vw, 50vw"
-                      className="mt-4 h-auto max-h-80 w-auto max-w-full rounded-lg" />
-                  )}
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
+                  <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-rouge-vif">{x.date}</p>
+                  <h3 className="mt-1 font-semibold leading-snug text-white">{x.titre}</h3>
+                  {x.role && <p className="mt-1 text-sm leading-snug text-argent/80">{x.role}</p>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </div>
   );

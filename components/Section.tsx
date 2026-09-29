@@ -15,7 +15,7 @@ export default function Section({ id, titre, children, className = "" }: { id: s
         { opacity: 1, y: 0, rotateX: 0, letterSpacing: "0em", duration: 1.1, ease: "power3.out",
           scrollTrigger: { trigger: ref.current, start: "top 80%" } });
       gsap.fromTo(".section-contenu", { opacity: 0, y: 60, rotateX: 12, scale: 0.96, transformPerspective: 1200, transformOrigin: "50% 0%" },
-        { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: 1.1, ease: "power3.out",
+        { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: 1.1, ease: "power3.out", clearProps: "transform",
           scrollTrigger: { trigger: ref.current, start: "top 70%" } });
     }, ref);
     return () => ctx.revert();
