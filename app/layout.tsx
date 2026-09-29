@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
 import Curseur from "@/components/Curseur";
 import TransitionPage from "@/components/TransitionPage";
+import Intro from "@/components/Intro";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr" className={`${anton.variable} ${inter.variable}`}>
       <body>
         <div aria-hidden className="fond-reflets pointer-events-none fixed inset-0 -z-10" />
+        <Intro />
         <SmoothScroll />
         <Curseur />
         <Nav />

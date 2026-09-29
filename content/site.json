@@ -10,6 +10,5 @@
     { "label": "Mes réseaux", "href": "/reseaux" },
     { "label": "Live", "href": "/live" },
     { "label": "Me contacter", "href": "/contact" }
-  ],
-  "marquee": ["Cast Overwatch", "Animation de scène", "Salons", "Esport", "Séminaires", "Stands"]
+  ]
 }

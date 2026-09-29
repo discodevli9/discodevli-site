@@ -14,7 +14,7 @@ export default function LogoDisco({ nom }: { nom: string }) {
         <span className="etincelle" style={{ top: "65%", left: "-5%", animationDelay: ".6s" }} />
         <span className="etincelle" style={{ top: "85%", left: "80%", animationDelay: "1.2s" }} />
       </span>
-      <span className="titre-or text-2xl tracking-wide">{nom.toUpperCase()}</span>
+      <span className="titre-disco text-2xl tracking-wide">{nom.toUpperCase()}</span>
     </Link>
   );
 }

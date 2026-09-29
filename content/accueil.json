@@ -4,11 +4,23 @@
   "texte": "Spécialisé dans l'animation sur scène/cast physique de tournois OVERWATCH, j'excelle dans l'animation de jeu, jouets et autres domaines tant que je l'aime. Avec plus de 6 ans d'expériences, je saurais transformer votre évènement en véritable célébration et une réussite autour de votre marque.",
   "boutonContact": "Me contacter",
   "boutonServices": "Voir mes services",
-  "photo": "/images/photo-hero.jpg",
-  "apercus": [
-    { "titre": "Services", "texte": "Salons, séminaires, scènes esport et stands.", "lien": "/services" },
-    { "titre": "Expériences", "texte": "Les événements qui ont marqué mon parcours.", "lien": "/experiences" },
-    { "titre": "Partenaires", "texte": "Les marques qui m'ont fait confiance.", "lien": "/partenaires" },
-    { "titre": "Live", "texte": "Retrouve-moi en direct sur Twitch.", "lien": "/live" }
+  "titreMarques": "Ils m'ont fait confiance",
+  "titreGalerie": "Sur scène",
+  "mascotte": "/images/mascotte.png",
+  "galerie": [
+    { "src": "/images/experiences/photo-01.jpg", "alt": "Disco Devli sur la scène de la Gamers Assembly" },
+    { "src": "/images/experiences/photo-02.jpg", "alt": "Disco Devli au micro sous les projecteurs" },
+    { "src": "/images/experiences/photo-05.jpg", "alt": "Disco Devli en costume boule à facettes" },
+    { "src": "/images/experiences/photo-03.jpg", "alt": "Disco Devli en veste à carreaux avec un joueur" },
+    { "src": "/images/experiences/photo-04.jpg", "alt": "Cast sur une scène esport" },
+    { "src": "/images/experiences/photo-06.jpg", "alt": "Animation devant un écran de jeu" },
+    { "src": "/images/experiences/photo-07.jpg", "alt": "Disco Devli à la Paris Games Week" },
+    { "src": "/images/experiences/photo-10.jpg", "alt": "Disco Devli en costume disco" },
+    { "src": "/images/experiences/photo-09.jpg", "alt": "Disco Devli au micro sur scène" },
+    { "src": "/images/experiences/photo-08.jpg", "alt": "Disco Devli avec un trophée" },
+    { "src": "/images/experiences/photo-12.jpg", "alt": "Animation sur scène", "credit": "Soriya Thach (CC BY-NC-ND 4.0)" },
+    { "src": "/images/experiences/photo-13.jpg", "alt": "Disco Devli dans un fauteuil au micro", "credit": "Soriya Thach (CC BY-NC-ND 4.0)" },
+    { "src": "/images/experiences/photo-11.jpg", "alt": "Cast en costume sous la fumée" },
+    { "src": "/images/experiences/photo-14.jpg", "alt": "Disco Devli en scène" }
   ]
 }
