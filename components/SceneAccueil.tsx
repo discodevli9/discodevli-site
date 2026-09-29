@@ -33,7 +33,7 @@ export default function SceneAccueil({ moi, photos, children }: { moi: Photo; ph
       {/* Textes + silhouette collés ensemble : ils restent côte à côte quel que soit le zoom */}
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-end lg:sticky lg:top-24">
         <div className="min-w-0 flex-1">{children}</div>
-        <div className="scene-moi relative aspect-[449/1200] w-1/2 shrink-0 sm:w-[36%]">
+        <div className="scene-moi relative w-1/2 shrink-0 sm:w-[36%]" style={{ aspectRatio: `${moi.largeur} / ${moi.hauteur}` }}>
           <Image src={moi.src} alt={moi.alt} fill priority sizes="(max-width:640px) 50vw, 20vw"
             className="object-contain object-bottom drop-shadow-[0_0_35px_rgba(225,6,0,.45)]" />
         </div>

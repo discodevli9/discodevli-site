@@ -7,6 +7,7 @@ import Curseur from "@/components/Curseur";
 import Intro from "@/components/Intro";
 import BouleAttrapable from "@/components/BouleAttrapable";
 import LecteurMusique from "@/components/LecteurMusique";
+import SortieSite from "@/components/SortieSite";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Intro />
         <BouleAttrapable />
         <LecteurMusique />
+        <SortieSite />
         <SmoothScroll />
         <Curseur />
         <Nav />

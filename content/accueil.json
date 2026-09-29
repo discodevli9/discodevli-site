@@ -8,10 +8,10 @@
   "titreGalerie": "Sur scène",
   "mascotte": "/images/mascotte.png",
   "moi": {
-    "src": "/images/moi/moi.png",
-    "alt": "Disco Devli en costume rouge",
-    "largeur": 449,
-    "hauteur": 1200
+    "src": "/images/moi/moi-principal.png",
+    "alt": "Disco Devli",
+    "largeur": 528,
+    "hauteur": 1400
   },
   "galerie": [
     {

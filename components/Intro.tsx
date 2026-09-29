@@ -36,6 +36,7 @@ export default function Intro() {
   const porteD = useRef<HTMLDivElement>(null);
   const file = useRef<HTMLDivElement>(null);
   const textes = useRef<HTMLDivElement>(null);
+  const rideau = useRef<HTMLDivElement>(null);
 
   // "Trou" dans le décor à l'emplacement de la porte : le vrai site est derrière la vitre
   useLayoutEffect(() => {
@@ -55,7 +56,9 @@ export default function Intro() {
     document.documentElement.style.overflow = "hidden";
     ambianceDehors().then(setSonActif); // marche seulement si le navigateur autorise le son d'office
     const tl = gsap.timeline();
-    tl.fromTo(monde.current, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 2.2, ease: "power2.out" })
+    // la rue sort du noir ; le rideau noir cache aussi le site tant que la rue n'est pas affichée
+    tl.fromTo(monde.current, { scale: 1.06 }, { scale: 1, duration: 2.2, ease: "power2.out" })
+      .to(rideau.current, { opacity: 0, duration: 1.6, ease: "power1.out" }, 0)
       .fromTo(textes.current!.children, { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.2, duration: 0.9 }, "-=1");
     // lent travelling avant, comme une caméra
     const camera = gsap.to(monde.current, { scale: 1.04, duration: 30, ease: "none", delay: 2.2 });
@@ -163,6 +166,7 @@ export default function Intro() {
           ))}
         </button>
         <div className="rue-vignette pointer-events-none absolute inset-0" />
+        <div ref={rideau} className="pointer-events-none absolute inset-0 bg-black" />
       </div>
 
       <div ref={textes} className="rue-mur-noir pointer-events-none absolute inset-x-0 top-0 z-20 px-6 pb-5 pt-[4vh] text-center">

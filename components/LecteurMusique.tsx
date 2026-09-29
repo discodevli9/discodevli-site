@@ -35,6 +35,19 @@ export default function LecteurMusique() {
       }, 120);
     };
     window.addEventListener("entree-site", entree);
+    // On quitte le site : la musique descend en fondu
+    const sortie = () => {
+      const p = lecteur.current;
+      if (!pret || !p) return;
+      clearInterval(rampe);
+      let v = p.getVolume?.() ?? 25;
+      rampe = setInterval(() => {
+        v = Math.max(0, v - 3);
+        p.setVolume(v);
+        if (v <= 0) { clearInterval(rampe); p.pauseVideo(); }
+      }, 80);
+    };
+    window.addEventListener("sortie-site", sortie);
     const creer = () => {
       if (!cible.current) return;
       const zone = document.createElement("div"); // YouTube remplace cet élément par son iframe
@@ -63,6 +76,7 @@ export default function LecteurMusique() {
     return () => {
       clearInterval(rampe);
       window.removeEventListener("entree-site", entree);
+      window.removeEventListener("sortie-site", sortie);
       lecteur.current?.destroy?.();
     };
   }, [playlist]);
