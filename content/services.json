@@ -1,0 +1,11 @@
+{
+  "intro": "Sur scène, sur un stand ou au micro d'un tournoi : j'adapte l'énergie au public et au message de **votre marque**.",
+  "services": [
+    { "titre": "Salons grand public", "icone": "foule", "texte": "Animation de stand et de scène, jeux concours, interactions avec les visiteurs : je fais vivre votre espace du matin au soir." },
+    { "titre": "Salons professionnels", "icone": "badge", "texte": "Un ton adapté aux pros : présentation de produits, démonstrations et prises de parole claires et rythmées." },
+    { "titre": "Séminaires", "icone": "micro", "texte": "Animation d'équipes, team building ludique, quiz et soirées : vos collaborateurs repartent avec le sourire." },
+    { "titre": "Scène esport", "icone": "manette", "texte": "Cast physique et animation de tournois, notamment sur Overwatch : hype, pédagogie et respect des joueurs." },
+    { "titre": "Scène & spectacles", "icone": "projecteur", "texte": "Présentation d'événements, remises de prix, lancements : je tiens la scène et je porte votre public." },
+    { "titre": "Stands de marque", "icone": "boule", "texte": "Jeux, jouets et produits : je mets en valeur votre marque et j'attire le public vers votre stand." }
+  ]
+}

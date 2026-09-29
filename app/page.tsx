@@ -3,12 +3,15 @@ import BarreMarques from "@/components/BarreMarques";
 import Section from "@/components/Section";
 import BoutonsAccueil from "@/components/BoutonsAccueil";
 import TexteRiche from "@/components/TexteRiche";
+import Services from "@/components/Services";
 import accueil from "@/content/accueil.json";
 import site from "@/content/site.json";
 
 // Tout le site sur une seule page : on défile d'une catégorie à l'autre
 export default function Page() {
   const bientot = site.navigation.filter((l) => !["#accueil"].includes(l.href));
+  // Contenu de chaque catégorie (les autres arrivent aux prochaines étapes)
+  const contenus: Record<string, React.ReactNode> = { "#services": <Services /> };
   return (
     <>
       <section id="accueil" className="relative mx-auto max-w-[1500px] px-4 pb-10 pt-8">
@@ -24,7 +27,7 @@ export default function Page() {
 
       {bientot.map((l) => (
         <Section key={l.href} id={l.href.slice(1)} titre={l.label}>
-          <p className="text-argent">Bientôt ici.</p>
+          {contenus[l.href] ?? <p className="text-argent">Bientôt ici.</p>}
         </Section>
       ))}
     </>
