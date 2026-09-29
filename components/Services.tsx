@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import TexteRiche from "./TexteRiche";
@@ -50,13 +51,20 @@ export default function Services() {
       <TexteRiche texte={data.intro} className="max-w-2xl text-lg text-argent" />
       <div ref={grille} className="mt-12 grid gap-6 [perspective:1200px] sm:grid-cols-2 lg:grid-cols-3">
         {data.services.map((s, i) => (
-          <article key={s.titre} onMouseMove={bouger} onMouseLeave={sortir} className="carte-service group">
+          <article key={s.titre} onMouseMove={bouger} onMouseLeave={sortir} className="carte-service group flex flex-col">
             <span className="text-xs tracking-[0.3em] text-rouge-vif">{String(i + 1).padStart(2, "0")}</span>
             <svg viewBox="0 0 24 24" className="mt-4 h-12 w-12 fill-none stroke-or stroke-[1.4] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" aria-hidden>
               {ICONES[s.icone]}
             </svg>
             <h3 className="titre-disco mt-5 text-3xl uppercase">{s.titre}</h3>
             <p className="mt-3 leading-relaxed text-argent">{s.texte}</p>
+            {/* photo d'illustration, format d'origine (pas de recadrage) */}
+            <figure className="mt-auto overflow-hidden rounded-lg pt-6">
+              <Image src={s.photo.src} alt={s.titre} width={s.photo.largeur} height={s.photo.hauteur}
+                sizes="(max-width:640px) 90vw, (max-width:1024px) 45vw, 30vw"
+                className="h-auto w-full transition-transform duration-700 group-hover:scale-105" />
+              {"credit" in s.photo && <figcaption className="mt-1 text-right text-[10px] text-white/50">© {s.photo.credit}</figcaption>}
+            </figure>
           </article>
         ))}
       </div>

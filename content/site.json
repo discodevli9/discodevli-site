@@ -7,13 +7,41 @@
     "consigne": "Clique sur la porte pour entrer"
   },
   "navigation": [
-    { "label": "Accueil", "href": "#accueil" },
-    { "label": "Services", "href": "#services" },
-    { "label": "Expériences", "href": "#experiences" },
-    { "label": "Boutique", "href": "#boutique" },
-    { "label": "Partenaires", "href": "#partenaires" },
-    { "label": "Mes réseaux", "href": "#reseaux" },
-    { "label": "Live", "href": "#live" },
-    { "label": "Me contacter", "href": "#contact" }
-  ]
+    {
+      "label": "Accueil",
+      "href": "#accueil"
+    },
+    {
+      "label": "Services",
+      "href": "#services"
+    },
+    {
+      "label": "Expériences",
+      "href": "#experiences"
+    },
+    {
+      "label": "Boutique",
+      "href": "#boutique"
+    },
+    {
+      "label": "Partenaires",
+      "href": "#partenaires"
+    },
+    {
+      "label": "Mes réseaux",
+      "href": "#reseaux"
+    },
+    {
+      "label": "Live",
+      "href": "#live"
+    },
+    {
+      "label": "Me contacter",
+      "href": "#contact"
+    }
+  ],
+  "citation": {
+    "texte": "La vie ne vaut pas d’être vécue si on ne la vit pas comme un rêve",
+    "auteur": "Disco Devli"
+  }
 }

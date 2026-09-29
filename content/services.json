@@ -1,11 +1,41 @@
 {
   "intro": "Sur scène, sur un stand ou au micro d'un tournoi : j'adapte l'énergie au public et au message de **votre marque**.",
   "services": [
-    { "titre": "Salons grand public", "icone": "foule", "texte": "Animation de stand et de scène, jeux concours, interactions avec les visiteurs : je fais vivre votre espace du matin au soir." },
-    { "titre": "Salons professionnels", "icone": "badge", "texte": "Un ton adapté aux pros : présentation de produits, démonstrations et prises de parole claires et rythmées." },
-    { "titre": "Séminaires", "icone": "micro", "texte": "Animation d'équipes, team building ludique, quiz et soirées : vos collaborateurs repartent avec le sourire." },
-    { "titre": "Scène esport", "icone": "manette", "texte": "Cast physique et animation de tournois, notamment sur Overwatch : hype, pédagogie et respect des joueurs." },
-    { "titre": "Scène & spectacles", "icone": "projecteur", "texte": "Présentation d'événements, remises de prix, lancements : je tiens la scène et je porte votre public." },
-    { "titre": "Stands de marque", "icone": "boule", "texte": "Jeux, jouets et produits : je mets en valeur votre marque et j'attire le public vers votre stand." }
+    {
+      "titre": "Salons grand public / Hosting",
+      "icone": "foule",
+      "texte": "Animation de stand et de scène, hosting, interactions avec les visiteurs, cast, distribution de goodies, suivi d'un fil d'émission ou d'un programme à la lettre : je fais vivre votre espace du matin au soir !",
+      "photo": { "src": "/images/services/salons-grand-public.jpg", "largeur": 1000, "hauteur": 563 }
+    },
+    {
+      "titre": "Salons professionnels",
+      "icone": "badge",
+      "texte": "Un ton adapté aux professionnels : présentations de produits, démonstrations et prises de parole claires, rythmées et portées par une vraie expertise !",
+      "photo": { "src": "/images/services/salons-pros.jpg", "largeur": 1000, "hauteur": 667, "credit": "Soriya Thach (CC BY-NC-ND 4.0)" }
+    },
+    {
+      "titre": "Séminaires",
+      "icone": "micro",
+      "texte": "Animation d'équipes, team building ludique, quiz et soirées : vos collaborateurs repartent avec le sourire et plein de bons souvenirs ensemble !",
+      "photo": { "src": "/images/services/seminaires.jpg", "largeur": 1000, "hauteur": 667 }
+    },
+    {
+      "titre": "Scène esport",
+      "icone": "manette",
+      "texte": "Cast physique et animation de tournois sur la grande majorité des jeux vidéo, esport comme casual : hype, cast professionnel, pédagogie et ambiance de fou pour le public !",
+      "photo": { "src": "/images/experiences/photo-04.jpg", "largeur": 1220, "hauteur": 800 }
+    },
+    {
+      "titre": "Scène & spectacles",
+      "icone": "projecteur",
+      "texte": "Présentation d'événements, remises de prix, lancements, maître de cérémonie : je tiens la scène, j'habille votre occasion et je porte votre public pour de merveilleux souvenirs.",
+      "photo": { "src": "/images/services/scene.jpg", "largeur": 1000, "hauteur": 667 }
+    },
+    {
+      "titre": "Stands de marque",
+      "icone": "boule",
+      "texte": "Jeux, jouets et produits : je mets en valeur votre marque avec une ambiance soignée et une exécution impeccable de votre mécanique de stand.",
+      "photo": { "src": "/images/services/stands.jpg", "largeur": 1000, "hauteur": 667 }
+    }
   ]
 }

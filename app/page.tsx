@@ -4,6 +4,8 @@ import Section from "@/components/Section";
 import BoutonsAccueil from "@/components/BoutonsAccueil";
 import TexteRiche from "@/components/TexteRiche";
 import Services from "@/components/Services";
+import Citation from "@/components/Citation";
+import { Fragment } from "react";
 import accueil from "@/content/accueil.json";
 import site from "@/content/site.json";
 
@@ -26,9 +28,13 @@ export default function Page() {
       </section>
 
       {bientot.map((l) => (
-        <Section key={l.href} id={l.href.slice(1)} titre={l.label}>
+        <Fragment key={l.href}>
+        <Section id={l.href.slice(1)} titre={l.label}>
           {contenus[l.href] ?? <p className="text-argent">Bientôt ici.</p>}
         </Section>
+        {/* citation en respiration entre les Services et la suite */}
+        {l.href === "#services" && <Citation texte={site.citation.texte} auteur={site.citation.auteur} />}
+        </Fragment>
       ))}
     </>
   );
