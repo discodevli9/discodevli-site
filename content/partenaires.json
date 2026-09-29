@@ -1,112 +1,204 @@
 {
-    "partenaires":  [
-                        {
-                            "nom":  "Disney",
-                            "logo":  "/images/partenaires/disney.png"
-                        },
-                        {
-                            "nom":  "Netflix",
-                            "logo":  "/images/partenaires/netflix.svg"
-                        },
-                        {
-                            "nom":  "LEGO",
-                            "logo":  "/images/partenaires/lego.png"
-                        },
-                        {
-                            "nom":  "Marvel (Hasbro)",
-                            "logo":  "/images/partenaires/marvel-hasbro.png"
-                        },
-                        {
-                            "nom":  "Warner Bros. Games",
-                            "logo":  "/images/partenaires/warner-bros-games.svg"
-                        },
-                        {
-                            "nom":  "Ubisoft",
-                            "logo":  "/images/partenaires/ubisoft.svg"
-                        },
-                        {
-                            "nom":  "Blizzard",
-                            "logo":  "/images/partenaires/blizzard.svg"
-                        },
-                        {
-                            "nom":  "Hasbro",
-                            "logo":  "/images/partenaires/hasbro.webp"
-                        },
-                        {
-                            "nom":  "Mattel",
-                            "logo":  "/images/partenaires/mattel.webp"
-                        },
-                        {
-                            "nom":  "Nerf",
-                            "logo":  "/images/partenaires/nerf.png"
-                        },
-                        {
-                            "nom":  "Play-Doh",
-                            "logo":  "/images/partenaires/play-doh.png"
-                        },
-                        {
-                            "nom":  "Magic: The Gathering",
-                            "logo":  "/images/partenaires/magic-the-gathering.png"
-                        },
-                        {
-                            "nom":  "Ravensburger",
-                            "logo":  "/images/partenaires/ravensburger.webp"
-                        },
-                        {
-                            "nom":  "Paris Games Week",
-                            "logo":  "/images/partenaires/paris-games-week.png"
-                        },
-                        {
-                            "nom":  "Espot Paris",
-                            "logo":  "/images/partenaires/espot-paris.png"
-                        },
-                        {
-                            "nom":  "Eno Events",
-                            "logo":  "/images/partenaires/eno-events.png"
-                        },
-                        {
-                            "nom":  "Japan Expo",
-                            "logo":  "/images/partenaires/japan-expo.png"
-                        },
-                        {
-                            "nom":  "ADN",
-                            "logo":  "/images/partenaires/adn.png"
-                        },
-                        {
-                            "nom":  "ZURU",
-                            "logo":  "/images/partenaires/zuru.png"
-                        },
-                        {
-                            "nom":  "Alpha Group",
-                            "logo":  "/images/partenaires/alpha-group.webp"
-                        },
-                        {
-                            "nom":  "Erazer",
-                            "logo":  "/images/partenaires/erazer.png"
-                        },
-                        {
-                            "nom":  "Octogone Gaming",
-                            "logo":  "/images/partenaires/octogone-gaming.png"
-                        },
-                        {
-                            "nom":  "Warning Up",
-                            "logo":  "/images/partenaires/warning-up.jpg"
-                        },
-                        {
-                            "nom":  "The Node GG",
-                            "logo":  "/images/partenaires/the-node-gg.jpg"
-                        },
-                        {
-                            "nom":  "Eleven Esport",
-                            "logo":  "/images/partenaires/eleven-esport.png"
-                        },
-                        {
-                            "nom":  "Holiday Geek Cup",
-                            "logo":  "/images/partenaires/holiday-geek-cup.jpg"
-                        },
-                        {
-                            "nom":  "HADO",
-                            "logo":  "/images/partenaires/hado.jpg"
-                        }
-                    ]
+  "partenaires": [
+    {
+      "nom": "Disney",
+      "logo": "/images/partenaires/disney-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Netflix",
+      "logo": "/images/partenaires/netflix-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "LEGO",
+      "logo": "/images/partenaires/lego-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Marvel",
+      "logo": "/images/partenaires/marvel-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Warner Bros. Games",
+      "logo": "/images/partenaires/warner-bros-games-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Ubisoft",
+      "logo": "/images/partenaires/ubisoft-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Blizzard",
+      "logo": "/images/partenaires/blizzard-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "TikTok Live",
+      "logo": "/images/partenaires/tiktok-live-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Hasbro",
+      "logo": "/images/partenaires/hasbro-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Mattel",
+      "logo": "/images/partenaires/mattel-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Just Dance",
+      "logo": "/images/partenaires/just-dance-v2.png",
+      "fondSombre": true
+    },
+    {
+      "nom": "EDF",
+      "logo": "/images/partenaires/edf-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "E.Leclerc",
+      "logo": "/images/partenaires/e-leclerc-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Nerf",
+      "logo": "/images/partenaires/nerf.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Play-Doh",
+      "logo": "/images/partenaires/play-doh.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Magic: The Gathering",
+      "logo": "/images/partenaires/magic-the-gathering-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Disney Lorcana",
+      "logo": "/images/partenaires/disney-lorcana-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Ravensburger",
+      "logo": "/images/partenaires/ravensburger-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Paris Games Week",
+      "logo": "/images/partenaires/paris-games-week.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Espot Paris",
+      "logo": "/images/partenaires/espot-paris-v2.png",
+      "fondSombre": true
+    },
+    {
+      "nom": "Eno Events",
+      "logo": "/images/partenaires/eno-events-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Japan Expo",
+      "logo": "/images/partenaires/japan-expo-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "ADN",
+      "logo": "/images/partenaires/adn-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "ZURU",
+      "logo": "/images/partenaires/zuru.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Dujardin",
+      "logo": "/images/partenaires/dujardin-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Alpha Group",
+      "logo": "/images/partenaires/alpha-group-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Erazer",
+      "logo": "/images/partenaires/erazer-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Octogone Gaming",
+      "logo": "/images/partenaires/octogone-gaming-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Warning Up",
+      "logo": "/images/partenaires/warning-up-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "The Node GG",
+      "logo": "/images/partenaires/the-node-gg.jpg",
+      "fondSombre": false
+    },
+    {
+      "nom": "Eleven Esport",
+      "logo": "/images/partenaires/eleven-esport-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Holiday Geek Cup",
+      "logo": "/images/partenaires/holiday-geek-cup-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Japan Tours Festival",
+      "logo": "/images/partenaires/japan-tours-festival-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Boc N Geek",
+      "logo": "/images/partenaires/boc-n-geek-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Grand Festival Gaming",
+      "logo": "/images/partenaires/grand-festival-gaming-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "FLIP",
+      "logo": "/images/partenaires/flip-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Athena",
+      "logo": "/images/partenaires/athena-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "Sleeq",
+      "logo": "/images/partenaires/sleeq-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "O Clan Gaming",
+      "logo": "/images/partenaires/o-clan-gaming-v2.png",
+      "fondSombre": false
+    },
+    {
+      "nom": "HADO",
+      "logo": "/images/partenaires/hado-v2.png",
+      "fondSombre": false
+    }
+  ]
 }

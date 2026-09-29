@@ -26,16 +26,20 @@ export default config({
       path: "content/experiences",
       format: { data: "json" },
       schema: {
+        titre: fields.text({ label: "Sous-titre de la section" }),
         experiences: fields.array(
           fields.object({
-            titre: fields.text({ label: "Titre", validation: { isRequired: true } }),
-            date: fields.text({ label: "Date", description: "Ex : Mars 2025" }),
+            annee: fields.text({ label: "Année (sert à regrouper)", description: "Ex : 2026", validation: { isRequired: true } }),
+            date: fields.text({ label: "Date affichée", description: "Ex : Mars 2025" }),
+            titre: fields.text({ label: "Évènement", validation: { isRequired: true } }),
+            role: fields.text({ label: "Mon rôle", description: "Ex : Host et commentateur professionnel" }),
             lieu: fields.text({ label: "Lieu" }),
-            description: fields.text({ label: "Description", multiline: true }),
-            image: image("experiences", "Photo"),
+            description: fields.text({ label: "Description (facultatif)", multiline: true }),
+            logos: fields.array(image("partenaires", "Logo"), { label: "Logos de l'évènement / des marques" }),
+            image: image("experiences", "Photo (facultatif)"),
             lien: fields.url({ label: "Lien (facultatif)" }),
           }),
-          { label: "Expériences (la première est affichée en premier)", itemLabel: (p) => p.fields.titre.value || "Nouvelle expérience" }
+          { label: "Expériences (dans chaque année, la première est affichée en premier)", itemLabel: (p) => `${p.fields.date.value} — ${p.fields.titre.value || "Nouvelle expérience"}` }
         ),
       },
     }),
@@ -48,6 +52,7 @@ export default config({
           fields.object({
             nom: fields.text({ label: "Nom de la marque", validation: { isRequired: true } }),
             logo: image("partenaires", "Logo (PNG fond transparent idéalement)"),
+            fondSombre: fields.checkbox({ label: "Logo blanc → fond sombre", defaultValue: false }),
           }),
           { label: "Marques (de la plus connue à la moins connue)", itemLabel: (p) => p.fields.nom.value || "Nouvelle marque" }
         ),

@@ -10,3 +10,4 @@
 - [ ] Nom complet du photographe de la photo principale ("Adrien C…")
 - [ ] Clés Twitch et YouTube (je t'explique à l'étape e)
 - [ ] Compte GitHub (pour /admin en ligne et Vercel)
+- [ ] Logos d'évènements manquants (PNG fond transparent), à ajouter dans /admin > Expériences : OAFO, Gamers Assembly, Festival International des Jeux de Cannes, Hammerclash, Tryhar'Days, Valorant Series, Ludotrotter, Comic Con France, Villette Esport, Vigneux Gaming Show, Maximus Cup, Geek Days Caen, INNODAYS, European Invitational, Paris Manga & Sci-Fi Show, European Community Cup, Retour des Héros, Devli Night Fever

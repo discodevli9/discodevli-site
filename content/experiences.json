@@ -1,27 +1,424 @@
 {
+  "titre": "Animateur, Host | Commentateur",
   "experiences": [
     {
-      "titre": "Exemple — Cast d'un tournoi Overwatch",
-      "date": "Mars 2025",
+      "annee": "2026",
+      "date": "Mai 2026",
+      "titre": "Championnat de France d'Overwatch OAFO",
+      "role": "Host et commentateur professionnel",
+      "lieu": "",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2026",
+      "date": "Avril 2026",
+      "titre": "Gamers Assembly",
+      "role": "Caster esport professionnel",
       "lieu": "Poitiers",
-      "description": "Exemple à remplacer : cast physique d'un tournoi Overwatch devant le public, animation des pauses et remise des prix.",
+      "description": "",
+      "logos": [],
       "image": "/images/experiences/photo-01.jpg",
       "lien": ""
     },
     {
-      "titre": "Exemple — Animation d'un stand de marque",
-      "date": "Novembre 2024",
-      "lieu": "Paris",
-      "description": "Exemple à remplacer : animation du stand d'une marque de jeux et jouets pendant tout un salon, avec jeux concours et démonstrations.",
-      "image": "/images/experiences/photo-07.jpg",
+      "annee": "2026",
+      "date": "Février - Mars 2026",
+      "titre": "Festival International des Jeux de Cannes",
+      "role": "Animateur Mattel",
+      "lieu": "Cannes",
+      "description": "",
+      "logos": [
+        "/images/partenaires/mattel-v2.png"
+      ],
+      "image": "",
       "lien": ""
     },
     {
-      "titre": "Exemple — Maître de cérémonie",
+      "annee": "2026",
+      "date": "Janvier 2026",
+      "titre": "Hammerclash — LAN Overwatch physique",
+      "role": "Commentateur",
+      "lieu": "",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2025",
+      "date": "2025",
+      "titre": "Disney Lorcana",
+      "role": "Animateur",
+      "lieu": "FIJ Cannes, Disneyland Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/disney-lorcana-v2.png",
+        "/images/partenaires/disney-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2025",
+      "date": "Octobre 2025",
+      "titre": "Paris Games Week",
+      "role": "Commentateur / Animateur professionnel",
+      "lieu": "Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/paris-games-week.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2025",
+      "date": "Octobre 2025",
+      "titre": "Play in Paris",
+      "role": "by Eno Events",
+      "lieu": "Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/eno-events-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2025",
+      "date": "Septembre 2025",
+      "titre": "Boc'N'Geek",
+      "role": "",
+      "lieu": "",
+      "description": "",
+      "logos": [
+        "/images/partenaires/boc-n-geek-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2025",
+      "date": "Septembre 2025",
+      "titre": "Tryhar'Days",
+      "role": "",
+      "lieu": "Parthenay",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2025",
+      "date": "Juillet - Août 2025",
+      "titre": "Summer Games Tours",
+      "role": "by Eno Events",
+      "lieu": "",
+      "description": "",
+      "logos": [
+        "/images/partenaires/eno-events-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2025",
+      "date": "Juin 2025",
+      "titre": "Championnat de France d'Overwatch 2",
+      "role": "",
+      "lieu": "Espot Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/espot-paris-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2025",
+      "date": "Février 2025",
+      "titre": "Valorant Series",
+      "role": "",
+      "lieu": "Cité des sciences et de l'industrie",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2024",
+      "date": "Décembre 2024",
+      "titre": "15 ans de Just Dance",
+      "role": "",
+      "lieu": "Espot Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/just-dance-v2.png",
+        "/images/partenaires/espot-paris-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2024",
+      "date": "Octobre 2024",
+      "titre": "Paris Games Week",
+      "role": "avec Erazer",
+      "lieu": "Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/paris-games-week.png",
+        "/images/partenaires/erazer-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2024",
+      "date": "Octobre 2024",
+      "titre": "Open Lorcana",
+      "role": "by Ludotrotter",
+      "lieu": "Angers",
+      "description": "",
+      "logos": [
+        "/images/partenaires/disney-lorcana-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2024",
+      "date": "Juin 2024",
+      "titre": "Japan Tours Festival",
+      "role": "",
+      "lieu": "Tours",
+      "description": "",
+      "logos": [
+        "/images/partenaires/japan-tours-festival-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2024",
       "date": "Mai 2024",
-      "lieu": "Lyon",
-      "description": "Exemple à remplacer : présentation d'une soirée de remise de prix, gestion du rythme de la scène et des invités.",
-      "image": "/images/experiences/photo-11.jpg",
+      "titre": "Championnat de France d'Overwatch 2",
+      "role": "",
+      "lieu": "",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2024",
+      "date": "Mars 2024",
+      "titre": "Comic Con France",
+      "role": "",
+      "lieu": "Paris",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2024",
+      "date": "Février 2024",
+      "titre": "Villette Esport",
+      "role": "",
+      "lieu": "Cité des sciences et de l'industrie",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2024",
+      "date": "Février 2024",
+      "titre": "Vigneux Gaming Show",
+      "role": "",
+      "lieu": "Vigneux-sur-Seine",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2023",
+      "date": "Octobre 2023",
+      "titre": "Paris Games Week",
+      "role": "avec Ubisoft / Octogone Gaming x Warner Bros",
+      "lieu": "Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/paris-games-week.png",
+        "/images/partenaires/ubisoft-v2.png",
+        "/images/partenaires/octogone-gaming-v2.png",
+        "/images/partenaires/warner-bros-games-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2023",
+      "date": "Octobre 2023",
+      "titre": "Geek Days",
+      "role": "avec Octogone Gaming",
+      "lieu": "Caen",
+      "description": "",
+      "logos": [
+        "/images/partenaires/octogone-gaming-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2023",
+      "date": "Septembre 2023",
+      "titre": "Maximus Cup",
+      "role": "",
+      "lieu": "Saint-Étienne",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2023",
+      "date": "Juillet 2023",
+      "titre": "Japan Expo 2023",
+      "role": "en indépendant et avec Octogone Gaming",
+      "lieu": "Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/japan-expo-v2.png",
+        "/images/partenaires/octogone-gaming-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2023",
+      "date": "Juin 2023",
+      "titre": "INNODAYS 2023",
+      "role": "",
+      "lieu": "",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2023",
+      "date": "Mai 2023",
+      "titre": "European Invitational",
+      "role": "",
+      "lieu": "Grand Rex, Paris",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2023",
+      "date": "Avril 2023",
+      "titre": "Gamers Assembly 2023",
+      "role": "",
+      "lieu": "Poitiers",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2023",
+      "date": "Avril 2023",
+      "titre": "Paris Manga & Sci-Fi Show",
+      "role": "",
+      "lieu": "Paris",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2022",
+      "date": "Décembre 2022",
+      "titre": "Paris Manga & Sci-Fi Show",
+      "role": "",
+      "lieu": "Paris",
+      "description": "",
+      "logos": [],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2022",
+      "date": "Octobre 2022",
+      "titre": "Paris Games Week",
+      "role": "avec Ubisoft",
+      "lieu": "Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/paris-games-week.png",
+        "/images/partenaires/ubisoft-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2022",
+      "date": "Mai 2022",
+      "titre": "European Community Cup",
+      "role": "",
+      "lieu": "Espot Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/espot-paris-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2021",
+      "date": "Décembre 2021",
+      "titre": "Retour des Héros #2",
+      "role": "",
+      "lieu": "Espot Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/espot-paris-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2021",
+      "date": "Octobre 2021",
+      "titre": "Retour des Héros #1",
+      "role": "",
+      "lieu": "Espot Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/espot-paris-v2.png"
+      ],
+      "image": "",
+      "lien": ""
+    },
+    {
+      "annee": "2021",
+      "date": "Juin 2021 - Mars 2023",
+      "titre": "Devli Night Fever",
+      "role": "",
+      "lieu": "Espot Paris",
+      "description": "",
+      "logos": [
+        "/images/partenaires/espot-paris-v2.png"
+      ],
+      "image": "",
       "lien": ""
     }
   ]
