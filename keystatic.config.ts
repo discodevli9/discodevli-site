@@ -52,7 +52,6 @@ export default config({
           fields.object({
             nom: fields.text({ label: "Nom de la marque", validation: { isRequired: true } }),
             logo: image("partenaires", "Logo (PNG fond transparent idéalement)"),
-            fondSombre: fields.checkbox({ label: "Logo blanc → fond sombre", defaultValue: false }),
           }),
           { label: "Marques (de la plus connue à la moins connue)", itemLabel: (p) => p.fields.nom.value || "Nouvelle marque" }
         ),

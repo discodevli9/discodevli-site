@@ -219,3 +219,11 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Page /admin : fond clair standard de Keystatic */
 html:has(.admin-keystatic), html:has(.admin-keystatic) body { background: #fff; color: #111; }
+
+/* Logos sans cadre qui flottent ; halo clair discret pour les logos sombres, ombre pour le relief */
+.logo-volant { background: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s; }
+.logo-volant img { filter: drop-shadow(0 0 1.2px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(255,255,255,.3)) drop-shadow(0 6px 10px rgba(0,0,0,.7)); }
+.logo-volant:hover { transform: translateY(-6px) scale(1.12); }
+.logo-volant:hover img { filter: drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 14px rgba(245,217,122,.45)) drop-shadow(0 12px 16px rgba(0,0,0,.8)); }
+@keyframes flotte-logo { 50% { transform: translateY(-4px); } }
+.logo-flottant { animation: flotte-logo 4s ease-in-out infinite; }

@@ -1,7 +1,4 @@
-import data from "@/content/partenaires.json";
-
-// Classe du petit cadre derrière un logo : clair par défaut, sombre pour les logos blancs
-export function fondLogo(logo: string) {
-  const sombre = data.partenaires.find((p) => p.logo === logo)?.fondSombre;
-  return sombre ? "bg-gradient-to-b from-[#26262c] to-[#111114] ring-1 ring-white/10" : "bg-gradient-to-b from-white to-argent";
+// Logos "volants" : sans cadre, avec un léger halo clair + une ombre pour rester lisibles sur le fond noir
+export function fondLogo(_logo?: string) { // eslint-disable-line @typescript-eslint/no-unused-vars
+  return "logo-volant";
 }

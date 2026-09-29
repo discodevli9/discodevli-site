@@ -47,7 +47,7 @@ export default function Experiences() {
                 <div className="group mt-2 h-full rounded-xl border border-white/5 bg-noir-2/80 p-4 transition hover:-translate-y-1 hover:border-rouge/60">
                   <div className="flex h-12 items-center gap-1.5">
                     {x.logos.length > 0 ? x.logos.slice(0, 3).map((l) => (
-                      <span key={l} className={`flex h-11 w-16 items-center justify-center rounded-md p-1 ${fondLogo(l)}`}>
+                      <span key={l} className={`flex h-11 w-16 items-center justify-center p-1 ${fondLogo(l)}`}>
                         <Image src={l} alt="" width={64} height={36} className="max-h-8 w-auto object-contain" />
                       </span>
                     )) : (

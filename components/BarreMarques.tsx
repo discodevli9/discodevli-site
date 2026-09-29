@@ -11,7 +11,7 @@ function Rangee({ marques, inverse }: { marques: Marque[]; inverse?: boolean }) 
       <div className={`marquee-piste marquee-lente items-center ${inverse ? "marquee-inverse" : ""}`}>
         {liste.map((p, i) => (
           <div key={i} title={p.nom}
-            className={`mx-1 flex h-11 w-[88px] shrink-0 items-center justify-center rounded-md p-1.5 transition-transform hover:scale-110 ${fondLogo(p.logo)}`}>
+            className={`mx-1 flex h-11 w-[88px] shrink-0 items-center justify-center p-1.5 ${fondLogo(p.logo)}`}>
             <Image src={p.logo} alt={p.nom} width={80} height={36} className="max-h-8 w-auto object-contain" />
           </div>
         ))}
