@@ -7,19 +7,108 @@
   "titreMarques": "Ils m'ont fait confiance",
   "titreGalerie": "Sur scène",
   "mascotte": "/images/mascotte.png",
-  "moi": { "src": "/images/moi/moi.png", "alt": "Disco Devli en costume rouge", "description": "", "logoEvenement": "" },
+  "moi": {
+    "src": "/images/moi/moi.png",
+    "alt": "Disco Devli en costume rouge",
+    "largeur": 449,
+    "hauteur": 1200
+  },
   "galerie": [
-    { "src": "/images/experiences/photo-01.jpg", "alt": "Disco Devli sur la scène de la Gamers Assembly", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-02.jpg", "alt": "Disco Devli au micro sous les projecteurs", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-05.jpg", "alt": "Disco Devli en costume boule à facettes", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-03.jpg", "alt": "Disco Devli en veste à carreaux avec un joueur", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-04.jpg", "alt": "Cast sur une scène esport", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-06.jpg", "alt": "Animation devant un écran de jeu", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-07.jpg", "alt": "Disco Devli à la Paris Games Week", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-10.jpg", "alt": "Disco Devli en costume disco", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-09.jpg", "alt": "Disco Devli au micro sur scène", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-08.jpg", "alt": "Disco Devli avec un trophée", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-11.jpg", "alt": "Cast en costume sous la fumée", "description": "", "logoEvenement": "" },
-    { "src": "/images/experiences/photo-14.jpg", "alt": "Disco Devli en scène", "description": "", "logoEvenement": "" }
+    {
+      "src": "/images/experiences/photo-01.jpg",
+      "alt": "Disco Devli sur la scène de la Gamers Assembly",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1067,
+      "hauteur": 1600
+    },
+    {
+      "src": "/images/experiences/photo-02.jpg",
+      "alt": "Disco Devli au micro sous les projecteurs",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1067,
+      "hauteur": 1600
+    },
+    {
+      "src": "/images/experiences/photo-05.jpg",
+      "alt": "Disco Devli en costume boule à facettes",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1220,
+      "hauteur": 1795
+    },
+    {
+      "src": "/images/experiences/photo-03.jpg",
+      "alt": "Disco Devli en veste à carreaux avec un joueur",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1220,
+      "hauteur": 1738
+    },
+    {
+      "src": "/images/experiences/photo-04.jpg",
+      "alt": "Cast sur une scène esport",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1220,
+      "hauteur": 800
+    },
+    {
+      "src": "/images/experiences/photo-06.jpg",
+      "alt": "Animation devant un écran de jeu",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1220,
+      "hauteur": 1741
+    },
+    {
+      "src": "/images/experiences/photo-07.jpg",
+      "alt": "Disco Devli à la Paris Games Week",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1220,
+      "hauteur": 1660
+    },
+    {
+      "src": "/images/experiences/photo-10.jpg",
+      "alt": "Disco Devli en costume disco",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1220,
+      "hauteur": 1819
+    },
+    {
+      "src": "/images/experiences/photo-09.jpg",
+      "alt": "Disco Devli au micro sur scène",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1220,
+      "hauteur": 785
+    },
+    {
+      "src": "/images/experiences/photo-08.jpg",
+      "alt": "Disco Devli avec un trophée",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1220,
+      "hauteur": 1798
+    },
+    {
+      "src": "/images/experiences/photo-11.jpg",
+      "alt": "Cast en costume sous la fumée",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1220,
+      "hauteur": 1760
+    },
+    {
+      "src": "/images/experiences/photo-14.jpg",
+      "alt": "Disco Devli en scène",
+      "description": "",
+      "logoEvenement": "",
+      "largeur": 1600,
+      "hauteur": 1067
+    }
   ]
 }

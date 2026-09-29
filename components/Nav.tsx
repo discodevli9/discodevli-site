@@ -1,37 +1,43 @@
 "use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import site from "@/content/site.json";
 import LogoDisco from "./LogoDisco";
+import { allerA } from "./SmoothScroll";
 
 export default function Nav() {
-  const chemin = usePathname();
   const [ouvert, setOuvert] = useState(false);
+  const [actif, setActif] = useState("#accueil");
   const enLive = false; // branché sur l'API Twitch à l'étape e
+
+  // Surligne la catégorie visible à l'écran
+  useEffect(() => {
+    const obs = new IntersectionObserver((entrees) => {
+      entrees.forEach((e) => e.isIntersecting && setActif(`#${e.target.id}`));
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    site.navigation.forEach((l) => { const s = document.querySelector(l.href); if (s) obs.observe(s); });
+    return () => obs.disconnect();
+  }, []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-noir/80 backdrop-blur">
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
         <LogoDisco nom={site.nom} />
 
-        <button className="lg:hidden text-argent" onClick={() => setOuvert(!ouvert)} aria-label="Menu">
+        <button className="text-argent lg:hidden" onClick={() => setOuvert(!ouvert)} aria-label="Menu">
           {ouvert ? "✕" : "☰"}
         </button>
 
         <ul className={`${ouvert ? "flex" : "hidden"} absolute inset-x-0 top-20 flex-col gap-4 bg-noir p-6 lg:static lg:flex lg:flex-row lg:gap-6 lg:bg-transparent lg:p-0`}>
           {site.navigation.map((l) => (
             <li key={l.href}>
-              <Link
-                href={l.href}
-                onClick={() => setOuvert(false)}
-                className={`relative text-sm uppercase tracking-widest transition-colors hover:text-or ${chemin === l.href ? "text-rouge-vif" : "text-argent"}`}
-              >
+              <a href={l.href}
+                onClick={(e) => { e.preventDefault(); setOuvert(false); allerA(l.href); }}
+                className={`relative text-sm uppercase tracking-widest transition-colors hover:text-or ${actif === l.href ? "text-rouge-vif" : "text-argent"}`}>
                 {l.label}
-                {l.href === "/live" && enLive && (
+                {l.href === "#live" && enLive && (
                   <span className="absolute -right-3 -top-1 h-2 w-2 animate-pulse rounded-full bg-rouge" />
                 )}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>

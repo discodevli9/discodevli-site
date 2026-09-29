@@ -1,30 +1,28 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
-import { CasePhoto, Visionneuse, type Photo } from "./Galerie";
+import Galerie, { type Photo } from "./Galerie";
 import { jouerApparition } from "@/lib/sonDisco";
 
 declare global { interface Window { __siteVisible?: boolean } }
 
-// Accueil : moi (photo détourée) juste à côté d'une grille de photos carrées cliquables
-export default function SceneAccueil({ moi, photos, mascotte }: { moi: Photo; photos: Photo[]; mascotte: string }) {
+// Moi en grand + mur de photos (la priorité), qui apparaissent après l'entrée
+export default function SceneAccueil({ moi, photos }: { moi: Photo; photos: Photo[] }) {
   const scene = useRef<HTMLDivElement>(null);
-  const [ouverte, setOuverte] = useState<number | null>(null);
-  const grille = photos.slice(0, 6);
 
   useEffect(() => {
     const el = scene.current!;
-    const cases = el.querySelectorAll(".scene-case");
-    const perso = el.querySelectorAll(".scene-moi, .scene-mascotte");
-    gsap.set([cases, perso], { opacity: 0 });
+    const photosEl = el.querySelectorAll(".scene-mur > div > div");
+    const perso = el.querySelector(".scene-moi");
+    gsap.set([photosEl, perso], { opacity: 0 });
 
     const lancer = () => {
       window.__siteVisible = true;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { gsap.set([cases, perso], { opacity: 1 }); return; }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { gsap.set([photosEl, perso], { opacity: 1 }); return; }
       gsap.timeline()
-        .fromTo(cases, { opacity: 0, rotateY: -70, z: -200 }, { opacity: 1, rotateY: 0, z: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 })
-        .fromTo(perso, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out", stagger: 0.2, onStart: () => jouerApparition() }, 0.3);
+        .fromTo(perso, { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out", onStart: () => jouerApparition() })
+        .fromTo(photosEl, { opacity: 0, y: 50, rotateX: -25 }, { opacity: 1, y: 0, rotateX: 0, duration: 0.8, ease: "power3.out", stagger: 0.07 }, 0.15);
     };
     if (window.__siteVisible) lancer();
     else window.addEventListener("site-visible", lancer, { once: true });
@@ -32,21 +30,14 @@ export default function SceneAccueil({ moi, photos, mascotte }: { moi: Photo; ph
   }, []);
 
   return (
-    <div ref={scene} className="relative w-full max-w-[680px] [perspective:1200px]">
-      <div className="ml-[28%] grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {grille.map((p, i) => (
-          <div key={p.src} className="scene-case">
-            <CasePhoto p={p} onClick={() => setOuverte(i)} priority={i < 3} sizes="(max-width:1024px) 30vw, 15vw" />
-          </div>
-        ))}
+    <div ref={scene} className="grid items-start gap-4 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)]">
+      <div className="scene-moi relative mx-auto h-[60vh] w-full md:sticky md:top-24 md:h-[calc(100vh-7rem)]">
+        <Image src={moi.src} alt={moi.alt} fill priority sizes="(max-width:768px) 60vw, 25vw"
+          className="object-contain object-bottom drop-shadow-[0_0_35px_rgba(225,6,0,.45)]" />
       </div>
-      <div className="scene-moi pointer-events-none absolute -left-4 bottom-0 top-[-8%] w-[40%]">
-        <Image src={moi.src} alt={moi.alt} fill priority sizes="(max-width:1024px) 40vw, 20vw"
-          className="object-contain object-bottom drop-shadow-[0_0_30px_rgba(225,6,0,.5)]" />
+      <div className="scene-mur [perspective:1200px]">
+        <Galerie photos={photos} colonnes="columns-2 lg:columns-3" sizes="(max-width:768px) 50vw, 20vw" />
       </div>
-      <Image src={mascotte} alt="La mascotte boule à facettes de Disco Devli" width={200} height={200}
-        className="scene-mascotte mascotte absolute -bottom-10 -right-4 z-10 w-20 md:w-28" />
-      {ouverte !== null && <Visionneuse photos={grille} index={ouverte} fermer={() => setOuverte(null)} changer={setOuverte} />}
     </div>
   );
 }

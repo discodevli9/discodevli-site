@@ -4,7 +4,6 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
 import Curseur from "@/components/Curseur";
-import TransitionPage from "@/components/TransitionPage";
 import Intro from "@/components/Intro";
 import BouleAttrapable from "@/components/BouleAttrapable";
 import LecteurMusique from "@/components/LecteurMusique";
@@ -28,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <Curseur />
         <Nav />
-        <TransitionPage>{children}</TransitionPage>
+        <main className="pt-20">{children}</main>
       </body>
     </html>
   );

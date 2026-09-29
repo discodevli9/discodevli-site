@@ -71,34 +71,39 @@ html.lenis, html.lenis body { height: auto; }
 .intro-rayons { background: repeating-conic-gradient(rgba(245,217,122,.35) 0 6deg, transparent 6deg 18deg); mask-image: radial-gradient(circle, #000 20%, transparent 70%); }
 
 /* Entrée Studio 17 (façon Studio 54) */
-.studio { background: radial-gradient(ellipse at 50% 30%, #1b1016 0%, #07070a 70%); }
-.studio-facade { background:
-  linear-gradient(180deg, transparent 0 8%, rgba(0,0,0,.35) 8% 100%),
-  repeating-linear-gradient(90deg, #121015 0 118px, #0b0a0d 118px 120px); }
-.studio-enseigne { border-radius: 6px; background: #0c0b0f;
-  box-shadow: 0 0 0 3px #d4af37, 0 0 40px rgba(245,217,122,.25), inset 0 0 30px rgba(0,0,0,.8);
-  background-image: radial-gradient(circle, #fff6cf 2px, rgba(245,217,122,.6) 3px, transparent 4px);
-  background-size: 22px 22px; background-position: 0 0; }
-.studio-enseigne::before { content: ""; position: absolute; inset: 10px; background: #0c0b0f; border-radius: 4px; }
-.studio-enseigne > * { position: relative; }
-@keyframes ampoules { 50% { filter: brightness(1.35); } }
-.studio-enseigne { animation: ampoules 3s ease-in-out infinite; }
-.studio-titre { color: #fff; letter-spacing: .05em;
-  text-shadow: 0 0 6px #fff, 0 0 18px #c9ccd3, 0 0 40px rgba(245,217,122,.6); }
-.studio-cadre { background: #050406; box-shadow: 0 0 0 10px #1c181f, 0 0 0 12px #d4af37, 0 30px 60px rgba(0,0,0,.8); }
-.studio-porte { background: linear-gradient(180deg, #1a1a1f, #0d0d11); transform-style: preserve-3d;
-  box-shadow: inset 0 0 0 8px rgba(212,175,55,.12), inset 0 0 40px rgba(0,0,0,.8); }
-.studio-poignee { position: absolute; top: 68%; width: 6px; height: 56px; border-radius: 3px;
-  background: linear-gradient(90deg, #8a6a12, #f5d97a, #8a6a12); }
+.studio-monde { filter: grayscale(1) contrast(1.15); }
+.studio-rue { background:
+  radial-gradient(ellipse 30% 20% at 16% 40%, rgba(255,240,200,.25), transparent 70%),
+  repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,.035) 38px 40px) 0 0 / 36% 70% no-repeat,
+  linear-gradient(180deg, #050505 0%, #111 55%, #1c1c1c 100%); }
+.studio-lampadaire { width: 14px; height: 14px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 20px 8px rgba(255,245,210,.7), 0 0 90px 40px rgba(255,245,210,.15); }
+.studio-mur { background: linear-gradient(90deg, #1a1a1a, #262626 60%, #202020);
+  box-shadow: inset 40px 0 60px rgba(0,0,0,.7); }
+.studio-marquise { background: linear-gradient(180deg, #0b0b0b, #000); border-bottom: 5px solid #bdbdbd;
+  box-shadow: 0 10px 30px rgba(0,0,0,.8); }
+.studio-plafond { clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+  background:
+    radial-gradient(circle, #fff 0 3px, rgba(255,250,230,.6) 5px, transparent 9px) 0 0 / 11% 50%,
+    linear-gradient(180deg, #2a2a2a, #111); }
+.studio-cadre { background: #000; box-shadow: 0 0 0 6px #3a3a3a, 0 20px 40px rgba(0,0,0,.8); }
+.studio-porte { background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 40%, rgba(0,0,0,.5));
+  border: 3px solid #555; transform-style: preserve-3d; backface-visibility: hidden; }
+.studio-poignee { position: absolute; top: 55%; width: 5px; height: 26%; border-radius: 3px;
+  background: linear-gradient(90deg, #666, #eee, #666); }
+.studio-logo-porte { box-shadow: 0 0 25px rgba(255,255,255,.5); }
+.studio-cadre:hover .studio-logo-porte { box-shadow: 0 0 40px rgba(255,255,255,.9); }
+.studio-foule { fill: #030303; filter: drop-shadow(0 -4px 10px rgba(255,255,255,.08)); }
+@keyframes foule { 50% { transform: translateY(-5px); } }
+.studio-tete { animation: foule 2.8s ease-in-out infinite; }
+.studio-grain { opacity: .12; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .studio-interieur { background:
   radial-gradient(circle at 50% 45%, #fff 0%, #f5d97a 20%, #e10600 55%, #2a0303 90%);
   box-shadow: 0 0 80px rgba(245,217,122,.6); }
 @keyframes respire { 50% { opacity: .9; } }
 .studio-halo-porte { box-shadow: 0 0 30px rgba(245,217,122,.35); opacity: .4; animation: respire 2.5s ease-in-out infinite; }
 .studio-cadre:hover .studio-halo-porte { opacity: 1; box-shadow: 0 0 50px rgba(245,217,122,.6); }
-.studio-poteau { width: 12px; height: 110px; border-radius: 6px 6px 2px 2px;
-  background: linear-gradient(90deg, #6d520c, #f5d97a 45%, #8a6a12); box-shadow: 0 0 12px rgba(245,217,122,.3); }
-.studio-trottoir { background: linear-gradient(180deg, #2a0406, #120203); box-shadow: 0 -2px 30px rgba(225,6,0,.25); }
 
 /* Cases photos + visionneuse */
 @keyframes douce { from { opacity: 0; transform: scale(.97); } }
