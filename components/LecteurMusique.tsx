@@ -17,18 +17,39 @@ export default function LecteurMusique() {
 
   useEffect(() => {
     if (!playlist) return;
-    let demandee = false, pret = false;
+    let demandee = false, pret = false, lancee = false, dedans = false;
+    let rampe: ReturnType<typeof setInterval> | undefined;
     const demarrer = () => {
       const p = lecteur.current;
       if (!pret) { demandee = true; return; }
-      p.unMute(); p.setVolume(25);
-      const n = p.getPlaylist()?.length ?? 1;
-      p.playVideoAt(Math.floor(Math.random() * n));
+      p.unMute();
+      if (!lancee) {
+        lancee = true;
+        p.setVolume(dedans ? 0 : 4); // dehors : très bas, comme à travers les murs
+        const n = p.getPlaylist()?.length ?? 1;
+        p.playVideoAt(Math.floor(Math.random() * n));
+      }
+      if (dedans) {
+        // on entre : le son monte progressivement jusqu'à 25 %
+        let v = 4;
+        clearInterval(rampe);
+        rampe = setInterval(() => {
+          v = Math.min(25, v + 1);
+          p.setVolume(v); setVolume(v);
+          if (v >= 25) clearInterval(rampe);
+        }, 140);
+      }
     };
-    // Déclenché par le clic sur la boule de l'intro
-    window.addEventListener("entree-site", demarrer);
+    const dehors = () => demarrer();
+    const entree = () => { dedans = true; demarrer(); };
+    // Déclenchés par l'intro : premier clic dans la rue, puis clic sur la porte
+    window.addEventListener("ambiance-rue", dehors);
+    window.addEventListener("entree-site", entree);
     const creer = () => {
-      lecteur.current = new window.YT.Player(cible.current, {
+      if (!cible.current) return;
+      const zone = document.createElement("div"); // YouTube remplace cet élément par son iframe
+      cible.current.replaceChildren(zone);
+      lecteur.current = new window.YT.Player(zone, {
         width: 200, height: 200,
         playerVars: { listType: "playlist", list: playlist, autoplay: 0, controls: 1, playsinline: 1 },
         events: {
@@ -49,7 +70,12 @@ export default function LecteurMusique() {
       s.src = "https://www.youtube.com/iframe_api";
       document.body.appendChild(s);
     }
-    return () => { window.removeEventListener("entree-site", demarrer); lecteur.current?.destroy?.(); };
+    return () => {
+      clearInterval(rampe);
+      window.removeEventListener("ambiance-rue", dehors);
+      window.removeEventListener("entree-site", entree);
+      lecteur.current?.destroy?.();
+    };
   }, [playlist]);
 
   if (!playlist) return null;

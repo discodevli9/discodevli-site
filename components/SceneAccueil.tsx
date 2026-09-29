@@ -15,14 +15,13 @@ export default function SceneAccueil({ moi, photos }: { moi: Photo; photos: Phot
     const el = scene.current!;
     const photosEl = el.querySelectorAll(".scene-mur > div > div");
     const perso = el.querySelector(".scene-moi");
-    gsap.set([photosEl, perso], { opacity: 0 });
-
+    // Visible dès le départ (on l'aperçoit à travers la porte de l'intro), petite mise en mouvement à l'arrivée
     const lancer = () => {
       window.__siteVisible = true;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { gsap.set([photosEl, perso], { opacity: 1 }); return; }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.timeline()
-        .fromTo(perso, { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out", onStart: () => jouerApparition() })
-        .fromTo(photosEl, { opacity: 0, y: 50, rotateX: -25 }, { opacity: 1, y: 0, rotateX: 0, duration: 0.8, ease: "power3.out", stagger: 0.07 }, 0.15);
+        .fromTo(perso, { y: 40, scale: 0.95 }, { y: 0, scale: 1, duration: 0.9, ease: "power3.out", onStart: () => jouerApparition() })
+        .fromTo(photosEl, { y: 30, rotateX: -15 }, { y: 0, rotateX: 0, duration: 0.8, ease: "power3.out", stagger: 0.05 }, 0.1);
     };
     if (window.__siteVisible) lancer();
     else window.addEventListener("site-visible", lancer, { once: true });

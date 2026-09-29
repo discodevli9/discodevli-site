@@ -70,40 +70,51 @@ html.lenis, html.lenis body { height: auto; }
 .mascotte { animation: danse 1.6s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(225,6,0,.4)); }
 .intro-rayons { background: repeating-conic-gradient(rgba(245,217,122,.35) 0 6deg, transparent 6deg 18deg); mask-image: radial-gradient(circle, #000 20%, transparent 70%); }
 
-/* Entrée Studio 17 (façon Studio 54) */
-.studio-monde { filter: grayscale(1) contrast(1.15); }
-.studio-rue { background:
-  radial-gradient(ellipse 30% 20% at 16% 40%, rgba(255,240,200,.25), transparent 70%),
-  repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,.035) 38px 40px) 0 0 / 36% 70% no-repeat,
-  linear-gradient(180deg, #050505 0%, #111 55%, #1c1c1c 100%); }
-.studio-lampadaire { width: 14px; height: 14px; border-radius: 50%; background: #fff;
-  box-shadow: 0 0 20px 8px rgba(255,245,210,.7), 0 0 90px 40px rgba(255,245,210,.15); }
-.studio-mur { background: linear-gradient(90deg, #1a1a1a, #262626 60%, #202020);
-  box-shadow: inset 40px 0 60px rgba(0,0,0,.7); }
-.studio-marquise { background: linear-gradient(180deg, #0b0b0b, #000); border-bottom: 5px solid #bdbdbd;
-  box-shadow: 0 10px 30px rgba(0,0,0,.8); }
-.studio-plafond { clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+/* Entrée Studio 17 — style dessin animé Fleischer */
+.fl-decor {
+  filter: sepia(.35) grayscale(.55) contrast(1.15);
+  -webkit-mask: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-size: 100% 100%, var(--tw) var(--th);
+  -webkit-mask-position: 0 0, var(--tx) var(--ty);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) 0 0 / 100% 100% no-repeat, linear-gradient(#000 0 0) var(--tx) var(--ty) / var(--tw) var(--th) no-repeat;
+  mask-composite: exclude;
+}
+.fl-ciel { background: radial-gradient(ellipse at 80% 15%, #3a3a3a, #111 45%, #050505 80%); }
+.fl-lune { width: 90px; height: 90px; border-radius: 50%; background: #f1ead8; border: 4px solid #000;
+  box-shadow: 0 0 60px rgba(241,234,216,.35); }
+.fl-immeubles { background:
+  radial-gradient(circle, #d9cfb0 3px, transparent 4px) 12px 14px / 34px 40px,
+  linear-gradient(#000 0 0) 0 0 / 100% 100%;
+  clip-path: polygon(0 30%, 12% 30%, 12% 10%, 22% 10%, 22% 40%, 30% 40%, 30% 0, 40% 0, 40% 25%, 60% 25%, 60% 5%, 70% 5%, 70% 35%, 80% 35%, 80% 15%, 92% 15%, 92% 30%, 100% 30%, 100% 100%, 0 100%); }
+.fl-facade { background:
+  repeating-linear-gradient(0deg, transparent 0 22px, #000 22px 25px),
+  repeating-linear-gradient(90deg, transparent 0 46px, #000 46px 49px),
+  #3b3631;
+  border: 5px solid #000; border-bottom: 0; }
+.fl-marquise { background: #050505; border: 5px solid #000; outline: 4px solid #e8e2d0; outline-offset: -12px;
+  box-shadow: 0 16px 0 #000; }
+.fl-plafond { clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%); border-bottom: 4px solid #000;
+  background: radial-gradient(circle, #fff 0 4px, rgba(255,250,220,.6) 6px, transparent 10px) 0 50% / 9% 100%, #1d1b18; }
+.fl-porte { border: 6px solid #000; outline: 4px solid #e8e2d0; box-shadow: 0 0 0 10px #000; }
+.fl-battant { border: 4px solid #000; transform-style: preserve-3d; backface-visibility: hidden;
+  background: linear-gradient(135deg, rgba(255,255,255,.28), rgba(255,255,255,.05) 35%, rgba(0,0,0,.35));
+  box-shadow: inset 0 0 0 10px rgba(0,0,0,.55); }
+.fl-poignee { position: absolute; top: 55%; width: 7px; height: 24%; border-radius: 4px; background: #e8e2d0; border: 2px solid #000; }
+.fl-logo-porte { border: 3px solid #000; box-shadow: 0 0 20px rgba(255,255,255,.5); }
+.fl-porte:hover .fl-logo-porte { box-shadow: 0 0 40px rgba(255,255,255,.95); transform: scale(1.06); }
+@keyframes balancement { 50% { transform: translateY(-4px) rotate(2deg); } }
+.fetard { animation: balancement 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.bras-haut, .bouche-joie { display: none; }
+.joie .bras-haut, .joie .bouche-joie { display: inline; }
+.joie .bras-bas, .joie .bouche { display: none; }
+.joie .fetard { animation: none; }
+@keyframes pellicule { 0%, 100% { opacity: .9; } 50% { opacity: .75; } 52% { opacity: .95; } }
+.fl-pellicule { animation: pellicule .18s steps(2) infinite;
   background:
-    radial-gradient(circle, #fff 0 3px, rgba(255,250,230,.6) 5px, transparent 9px) 0 0 / 11% 50%,
-    linear-gradient(180deg, #2a2a2a, #111); }
-.studio-cadre { background: #000; box-shadow: 0 0 0 6px #3a3a3a, 0 20px 40px rgba(0,0,0,.8); }
-.studio-porte { background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 40%, rgba(0,0,0,.5));
-  border: 3px solid #555; transform-style: preserve-3d; backface-visibility: hidden; }
-.studio-poignee { position: absolute; top: 55%; width: 5px; height: 26%; border-radius: 3px;
-  background: linear-gradient(90deg, #666, #eee, #666); }
-.studio-logo-porte { box-shadow: 0 0 25px rgba(255,255,255,.5); }
-.studio-cadre:hover .studio-logo-porte { box-shadow: 0 0 40px rgba(255,255,255,.9); }
-.studio-foule { fill: #030303; filter: drop-shadow(0 -4px 10px rgba(255,255,255,.08)); }
-@keyframes foule { 50% { transform: translateY(-5px); } }
-.studio-tete { animation: foule 2.8s ease-in-out infinite; }
-.studio-grain { opacity: .12; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.studio-interieur { background:
-  radial-gradient(circle at 50% 45%, #fff 0%, #f5d97a 20%, #e10600 55%, #2a0303 90%);
-  box-shadow: 0 0 80px rgba(245,217,122,.6); }
-@keyframes respire { 50% { opacity: .9; } }
-.studio-halo-porte { box-shadow: 0 0 30px rgba(245,217,122,.35); opacity: .4; animation: respire 2.5s ease-in-out infinite; }
-.studio-cadre:hover .studio-halo-porte { opacity: 1; box-shadow: 0 0 50px rgba(245,217,122,.6); }
+    radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.75) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); }
 
 /* Cases photos + visionneuse */
 @keyframes douce { from { opacity: 0; transform: scale(.97); } }
