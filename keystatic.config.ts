@@ -57,6 +57,31 @@ export default config({
         ),
       },
     }),
+    reseaux: singleton({
+      label: "Mes réseaux",
+      path: "content/reseaux",
+      format: { data: "json" },
+      schema: {
+        intro: texteRiche("Phrase d'introduction"),
+        plateformes: fields.array(
+          fields.object({
+            nom: fields.text({ label: "Nom" }),
+            icone: fields.select({
+              label: "Icône",
+              options: ["twitch", "youtube", "tiktok", "instagram", "x"].map((v) => ({ label: v, value: v })),
+              defaultValue: "instagram",
+            }),
+            lien: fields.url({ label: "Lien" }),
+            abonnes: fields.integer({ label: "Nombre d'abonnés (à remplir à la main si pas automatique)" }),
+            miseAJour: fields.text({ label: "Date de mise à jour", description: "Ex : 1 octobre 2026" }),
+            auto: fields.checkbox({ label: "Mis à jour automatiquement (Twitch et YouTube seulement)", defaultValue: false }),
+          }),
+          { label: "Plateformes", itemLabel: (p) => p.fields.nom.value }
+        ),
+        twitchLogin: fields.text({ label: "Pseudo Twitch" }),
+        youtubeChaineId: fields.text({ label: "Identifiant de la chaîne YouTube (commence par UC)" }),
+      },
+    }),
     accueil: singleton({
       label: "Accueil",
       path: "content/accueil",

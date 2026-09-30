@@ -7,7 +7,15 @@ import { allerA } from "./SmoothScroll";
 export default function Nav() {
   const [ouvert, setOuvert] = useState(false);
   const [actif, setActif] = useState("#accueil");
-  const enLive = false; // branché sur l'API Twitch à l'étape e
+  const [enLive, setEnLive] = useState(false);
+
+  // Pastille rouge "en live" : on demande au serveur (qui interroge Twitch au plus toutes les 60 s)
+  useEffect(() => {
+    const verifier = () => fetch("/api/live").then((r) => r.json()).then((d) => setEnLive(d.enLive === true)).catch(() => {});
+    verifier();
+    const id = setInterval(verifier, 60_000);
+    return () => clearInterval(id);
+  }, []);
 
   // Surligne la catégorie visible à l'écran
   useEffect(() => {

@@ -1,0 +1,12 @@
+{
+  "intro": "Suis-moi partout pour ne rien rater des **lives**, des **coulisses** et des prochains **évènements**.",
+  "plateformes": [
+    { "nom": "Twitch", "icone": "twitch", "lien": "https://www.twitch.tv/discodevli", "abonnes": 0, "miseAJour": "", "auto": true },
+    { "nom": "YouTube", "icone": "youtube", "lien": "https://www.youtube.com/channel/UCMAeXtIYHP8G2AgNSG5oUOA", "abonnes": 0, "miseAJour": "", "auto": true },
+    { "nom": "TikTok", "icone": "tiktok", "lien": "https://www.tiktok.com/@discodevli", "abonnes": 0, "miseAJour": "", "auto": false },
+    { "nom": "Instagram", "icone": "instagram", "lien": "https://www.instagram.com/discodevli/", "abonnes": 0, "miseAJour": "", "auto": false },
+    { "nom": "X", "icone": "x", "lien": "https://twitter.com/discodevli", "abonnes": 0, "miseAJour": "", "auto": false }
+  ],
+  "twitchLogin": "discodevli",
+  "youtubeChaineId": "UCMAeXtIYHP8G2AgNSG5oUOA"
+}

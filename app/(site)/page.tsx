@@ -7,9 +7,14 @@ import Services from "@/components/Services";
 import Citation from "@/components/Citation";
 import Experiences from "@/components/Experiences";
 import Partenaires from "@/components/Partenaires";
+import Reseaux from "@/components/Reseaux";
+import Live from "@/components/Live";
 import { Fragment } from "react";
 import accueil from "@/content/accueil.json";
 import site from "@/content/site.json";
+
+// Les chiffres Twitch/YouTube sont rafraîchis au plus toutes les 60 s
+export const revalidate = 60;
 
 // Tout le site sur une seule page : on défile d'une catégorie à l'autre
 export default function Page() {
@@ -19,6 +24,8 @@ export default function Page() {
     "#services": <Services />,
     "#experiences": <Experiences />,
     "#partenaires": <Partenaires />,
+    "#reseaux": <Reseaux />,
+    "#live": <Live />,
   };
   return (
     <>
