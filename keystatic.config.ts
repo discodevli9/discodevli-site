@@ -82,6 +82,32 @@ export default config({
         youtubeChaineId: fields.text({ label: "Identifiant de la chaîne YouTube (commence par UC)" }),
       },
     }),
+    boutique: singleton({
+      label: "Boutique",
+      path: "content/boutique",
+      format: { data: "json" },
+      schema: {
+        accroche: fields.text({ label: "Accroche" }),
+        texte: texteRiche("Texte"),
+        dateOuverture: fields.text({ label: "Date d'ouverture (compte à rebours)", description: "Format : 2026-12-01T18:00:00+01:00" }),
+        boutonAlerte: fields.text({ label: "Texte du bouton avant l'ouverture" }),
+        lienAlerte: fields.url({ label: "Lien du bouton avant l'ouverture" }),
+        lienBoutique: fields.url({ label: "Lien de la vraie boutique (Shopify, Stripe…) — à remplir à l'ouverture" }),
+        produits: fields.array(
+          fields.object({ nom: fields.text({ label: "Nom" }), prix: fields.text({ label: "Prix" }), image: image("boutique", "Photo") }),
+          { label: "Produits en teaser", itemLabel: (p) => p.fields.nom.value }
+        ),
+      },
+    }),
+    contact: singleton({
+      label: "Contact",
+      path: "content/contact",
+      format: { data: "json" },
+      schema: {
+        texte: fields.text({ label: "Phrase d'introduction" }),
+        email: fields.text({ label: "Email affiché si l'envoi échoue (facultatif)" }),
+      },
+    }),
     accueil: singleton({
       label: "Accueil",
       path: "content/accueil",

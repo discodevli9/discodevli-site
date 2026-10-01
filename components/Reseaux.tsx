@@ -14,7 +14,7 @@ export default async function Reseaux() {
     <>
       <TexteRiche texte={data.intro} className="max-w-2xl text-lg text-argent" />
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-        {data.plateformes.map((p) => {
+        {(data.plateformes as { nom: string; icone: string; lien: string; abonnes?: number | null; miseAJour?: string; auto?: boolean }[]).map((p) => {
           const direct = p.auto ? auto[p.icone] : null;
           return (
             <CarteReseau key={p.nom} nom={p.nom} icone={p.icone} lien={p.lien}

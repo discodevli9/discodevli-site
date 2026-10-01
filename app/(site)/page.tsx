@@ -9,6 +9,8 @@ import Experiences from "@/components/Experiences";
 import Partenaires from "@/components/Partenaires";
 import Reseaux from "@/components/Reseaux";
 import Live from "@/components/Live";
+import Boutique from "@/components/Boutique";
+import Contact from "@/components/Contact";
 import { Fragment } from "react";
 import accueil from "@/content/accueil.json";
 import site from "@/content/site.json";
@@ -26,6 +28,8 @@ export default function Page() {
     "#partenaires": <Partenaires />,
     "#reseaux": <Reseaux />,
     "#live": <Live />,
+    "#boutique": <Boutique />,
+    "#contact": <Contact />,
   };
   return (
     <>

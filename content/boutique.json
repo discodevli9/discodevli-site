@@ -1,0 +1,13 @@
+{
+  "accroche": "Bientôt disponible",
+  "texte": "Le **merch officiel Disco Devli** arrive : vêtements, accessoires et objets à facettes pour briller sur la piste comme sur le canapé.",
+  "dateOuverture": "2026-12-01T18:00:00+01:00",
+  "boutonAlerte": "Me prévenir à l'ouverture",
+  "lienAlerte": "https://www.instagram.com/discodevli/",
+  "lienBoutique": "",
+  "produits": [
+    { "nom": "Sweat Studio 17", "prix": "", "image": "" },
+    { "nom": "Casquette Disco", "prix": "", "image": "" },
+    { "nom": "Boule à facettes Devli", "prix": "", "image": "" }
+  ]
+}
