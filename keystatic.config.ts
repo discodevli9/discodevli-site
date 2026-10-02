@@ -18,7 +18,8 @@ const texteRiche = (label: string) =>
   fields.text({ label, multiline: true, description: "Retour à la ligne = nouveau paragraphe. Entourer des mots de ** pour les mettre en rouge : **exemple**" });
 
 export default config({
-  storage: repo ? { kind: "github", repo } : { kind: "local" },
+  // En ligne (ou pendant la configuration) : GitHub. Sur le PC : fichiers locaux.
+  storage: repo && (process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_SETUP === "1") ? { kind: "github", repo } : { kind: "local" },
   ui: { brand: { name: "Disco Devli — Admin" } },
   singletons: {
     experiences: singleton({
