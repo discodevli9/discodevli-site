@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { jouerSonDisco } from "@/lib/sonDisco";
 
@@ -8,6 +8,8 @@ export default function BouleAttrapable() {
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const [tenue, setTenue] = useState(false);
   const decalage = useRef({ x: 0, y: 0 });
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => setMobile(window.matchMedia("(max-width: 639px)").matches), []);
 
   const prendre = (e: React.PointerEvent<HTMLButtonElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -38,7 +40,7 @@ export default function BouleAttrapable() {
         aria-label="Attrape la boule à facettes pour illuminer le site"
         onPointerDown={prendre} onPointerMove={bouger} onPointerUp={lacher} onPointerCancel={lacher}
         className={`boule-attrapable fixed z-[70] h-16 w-16 -translate-x-1/2 -translate-y-1/2 touch-none select-none ${tenue ? "cursor-grabbing scale-125" : "cursor-grab"}`}
-        style={pos ? { left: pos.x, top: pos.y } : { right: 24, bottom: 270 }}
+        style={pos ? { left: pos.x, top: pos.y } : mobile ? { left: 48, bottom: 24 } : { right: 24, bottom: 270 }}
       >
         <span className="logo-halo absolute inset-0 rounded-full" />
         <Image src="/images/logo-boule.png" alt="" width={64} height={64} draggable={false}

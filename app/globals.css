@@ -227,3 +227,25 @@ html:has(.admin-keystatic), html:has(.admin-keystatic) body { background: #fff; 
 .logo-volant:hover img { filter: drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 14px rgba(245,217,122,.45)) drop-shadow(0 12px 16px rgba(0,0,0,.8)); }
 @keyframes flotte-logo { 50% { transform: translateY(-4px); } }
 .logo-flottant { animation: flotte-logo 4s ease-in-out infinite; }
+
+/* ===== Téléphone / écran tactile : même décor, sans les effets qui font ramer ===== */
+html { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 767px), (hover: none) {
+  .fond-reflets { animation: none; }
+  /* un seul titre qui scintille (le principal) ; les autres restent en argent fixe */
+  .titre-disco { filter: none; }
+  .titre-disco:not(h1) { animation: none; background-position: 100% 0, 0 0, 0 0; }
+  /* intro : rue sans grain animé, sans phares, sans flou */
+  .rue-grain, .rue-phares { display: none; }
+  .rue-personne, .rue-personne.rang-fond { animation: none; filter: none; }
+  .rue-vitre { -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: linear-gradient(115deg, rgba(255,255,255,.12) 8%, rgba(10,10,14,.55) 60%); }
+  /* logos : une seule ombre au lieu de quatre, sans flottement */
+  .logo-volant img, .logo-volant:hover img { filter: drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+  .logo-flottant, .bulle-souvenir, .mini-boule, .logo-halo { animation: none; }
+  .marquee-piste { will-change: transform; }
+  /* illumination : calque absent tant qu'on ne tient pas la boule */
+  .illumination { visibility: hidden; }
+  .site-illumine .illumination { visibility: visible; animation: none; }
+  .carte-service { transform: none; }
+}

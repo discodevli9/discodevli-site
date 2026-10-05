@@ -14,6 +14,7 @@ export default function LecteurMusique() {
   const [volume, setVolume] = useState(25);
   const [enLecture, setEnLecture] = useState(false);
   const [ouvert, setOuvert] = useState(true);
+  useEffect(() => { if (window.matchMedia("(max-width: 639px)").matches) setOuvert(false); }, []);
 
   useEffect(() => {
     if (!playlist) return;
@@ -21,6 +22,8 @@ export default function LecteurMusique() {
     let rampe: ReturnType<typeof setInterval> | undefined;
     // Lancé par l'intro à la fin du jingle : musique au hasard, le volume monte doucement jusqu'à 25 %
     const entree = () => {
+      // sur téléphone le lecteur est replié : la musique démarre quand on touche ▶
+      if (window.matchMedia("(max-width: 639px)").matches) return;
       const p = lecteur.current;
       if (!pret) { demandee = true; return; }
       p.unMute(); p.setVolume(0);
@@ -84,11 +87,15 @@ export default function LecteurMusique() {
   if (!playlist) return null;
 
   const changerVolume = (v: number) => { setVolume(v); lecteur.current?.setVolume(v); };
-  const basculer = () => (enLecture ? lecteur.current?.pauseVideo() : lecteur.current?.playVideo());
+  const basculer = () => {
+    if (enLecture) { lecteur.current?.pauseVideo(); return; }
+    if (!ouvert) setOuvert(true); // le lecteur YouTube doit rester visible pendant la lecture
+    lecteur.current?.playVideo();
+  };
   const suivant = () => lecteur.current?.nextVideo();
 
   return (
-    <div className="fixed bottom-4 right-4 z-[65] w-[216px] rounded-2xl border border-or/40 bg-noir-2/95 p-2 shadow-[0_0_20px_rgba(212,175,55,.25)] backdrop-blur">
+    <div className="fixed bottom-4 right-4 z-[65] w-[216px] max-sm:bottom-3 max-sm:right-3 rounded-2xl border border-or/40 bg-noir-2/95 p-2 shadow-[0_0_20px_rgba(212,175,55,.25)] sm:backdrop-blur">
       {/* Le lecteur YouTube doit rester visible (règles YouTube) : "réduire" met aussi en pause */}
       <div className={ouvert ? "overflow-hidden rounded-xl" : "hidden"}><div ref={cible} /></div>
       <div className="mt-2 flex items-center gap-2 text-argent">
