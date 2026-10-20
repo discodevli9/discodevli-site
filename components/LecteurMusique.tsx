@@ -14,11 +14,21 @@ export default function LecteurMusique() {
   const [volume, setVolume] = useState(25);
   const [enLecture, setEnLecture] = useState(false);
   const [ouvert, setOuvert] = useState(true);
+  // caché (et YouTube pas encore chargé) tant qu'on n'a pas passé la porte de l'intro
+  const [entre, setEntre] = useState(false);
+  useEffect(() => {
+    if (window.__siteVisible) { setEntre(true); return; }
+    const ok = () => setEntre(true);
+    window.addEventListener("entree-site", ok, { once: true });
+    window.addEventListener("site-visible", ok, { once: true });
+    return () => { window.removeEventListener("entree-site", ok); window.removeEventListener("site-visible", ok); };
+  }, []);
   useEffect(() => { if (window.matchMedia("(max-width: 639px)").matches) setOuvert(false); }, []);
 
   useEffect(() => {
-    if (!playlist) return;
-    let demandee = false, pret = false;
+    if (!playlist || !entre) return;
+    // le lecteur n'est créé qu'une fois entré : la musique est donc déjà demandée
+    let demandee = true, pret = false;
     let rampe: ReturnType<typeof setInterval> | undefined;
     // Lancé par l'intro à la fin du jingle : musique au hasard, le volume monte doucement jusqu'à 25 %
     const entree = () => {
@@ -82,9 +92,9 @@ export default function LecteurMusique() {
       window.removeEventListener("sortie-site", sortie);
       lecteur.current?.destroy?.();
     };
-  }, [playlist]);
+  }, [playlist, entre]);
 
-  if (!playlist) return null;
+  if (!playlist || !entre) return null;
 
   const changerVolume = (v: number) => { setVolume(v); lecteur.current?.setVolume(v); };
   const basculer = () => {

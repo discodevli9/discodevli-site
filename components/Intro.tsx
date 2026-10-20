@@ -61,8 +61,9 @@ export default function Intro() {
       .to(rideau.current, { opacity: 0, duration: 1.6, ease: "power1.out" }, 0)
       .fromTo(textes.current!.children, { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.2, duration: 0.9 }, "-=1");
     // lent travelling avant, comme une caméra
-    const camera = gsap.to(monde.current, { scale: 1.04, duration: 30, ease: "none", delay: 2.2 });
-    return () => { tl.kill(); camera.kill(); document.documentElement.style.overflow = ""; };
+    const telephone = window.matchMedia("(max-width: 767px), (hover: none)").matches;
+    const camera = telephone ? null : gsap.to(monde.current, { scale: 1.04, duration: 30, ease: "none", delay: 2.2 });
+    return () => { tl.kill(); camera?.kill(); document.documentElement.style.overflow = ""; };
   }, []);
 
   const activerSon = () => {

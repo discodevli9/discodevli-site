@@ -10,6 +10,13 @@ export default function BouleAttrapable() {
   const decalage = useRef({ x: 0, y: 0 });
   const [mobile, setMobile] = useState(false);
   useEffect(() => setMobile(window.matchMedia("(max-width: 639px)").matches), []);
+  const [entre, setEntre] = useState(false);
+  useEffect(() => {
+    if (window.__siteVisible) { setEntre(true); return; }
+    const ok = () => setEntre(true);
+    window.addEventListener("site-visible", ok, { once: true });
+    return () => window.removeEventListener("site-visible", ok);
+  }, []);
 
   const prendre = (e: React.PointerEvent<HTMLButtonElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -32,6 +39,7 @@ export default function BouleAttrapable() {
     document.documentElement.classList.remove("site-illumine");
   };
 
+  if (!entre) return null;
   return (
     <>
       <div aria-hidden className="illumination pointer-events-none fixed inset-0 z-[60]" />

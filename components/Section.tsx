@@ -10,9 +10,10 @@ export default function Section({ id, titre, children, className = "" }: { id: s
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
+    const tel = window.matchMedia("(max-width: 767px)").matches;
     const ctx = gsap.context(() => {
-      gsap.fromTo(".section-titre", { opacity: 0, y: 80, rotateX: -60, letterSpacing: "0.3em" },
-        { opacity: 1, y: 0, rotateX: 0, letterSpacing: "0em", duration: 1.1, ease: "power3.out",
+      gsap.fromTo(".section-titre", { opacity: 0, y: tel ? 40 : 80, rotateX: tel ? 0 : -60, ...(tel ? {} : { letterSpacing: "0.3em" }) },
+        { opacity: 1, y: 0, rotateX: 0, ...(tel ? {} : { letterSpacing: "0em" }), duration: 1.1, ease: "power3.out",
           scrollTrigger: { trigger: ref.current, start: "top 80%" } });
       gsap.fromTo(".section-contenu", { opacity: 0, y: 60, rotateX: 12, scale: 0.96, transformPerspective: 1200, transformOrigin: "50% 0%" },
         { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: 1.1, ease: "power3.out", clearProps: "transform",

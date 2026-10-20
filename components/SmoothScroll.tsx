@@ -10,6 +10,7 @@ export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
+    if (window.matchMedia("(hover: none)").matches) return; // téléphone : scroll natif, plus fluide
     const lenis = new Lenis({ lerp: 0.09 });
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
