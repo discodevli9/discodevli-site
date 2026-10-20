@@ -103,18 +103,22 @@ export default function LecteurMusique() {
     lecteur.current?.playVideo();
   };
   const suivant = () => lecteur.current?.nextVideo();
+  // zones tactiles de 44 px sur téléphone
+  const touche = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-or active:bg-white/10 sm:h-auto sm:w-auto sm:rounded-none";
 
   return (
-    <div className="fixed bottom-4 right-4 z-[65] w-[216px] max-sm:bottom-3 max-sm:right-3 rounded-2xl border border-or/40 bg-noir-2/95 p-2 shadow-[0_0_20px_rgba(212,175,55,.25)] sm:backdrop-blur">
+    <div style={{ bottom: "max(12px, env(safe-area-inset-bottom, 0px))", right: "max(12px, env(safe-area-inset-right, 0px))" }}
+      className={`fixed z-[65] border border-or/40 bg-noir-2/95 shadow-[0_0_20px_rgba(212,175,55,.25)] sm:bottom-4 sm:right-4 sm:backdrop-blur ${
+        ouvert ? "w-[216px] rounded-2xl p-2" : "rounded-full p-1 sm:w-[216px] sm:rounded-2xl sm:p-2"}`}>
       {/* Le lecteur YouTube doit rester visible (règles YouTube) : "réduire" met aussi en pause */}
       <div className={ouvert ? "overflow-hidden rounded-xl" : "hidden"}><div ref={cible} /></div>
-      <div className="mt-2 flex items-center gap-2 text-argent">
-        <button onClick={basculer} aria-label={enLecture ? "Pause" : "Lecture"} className="text-or">{enLecture ? "❚❚" : "▶"}</button>
-        <button onClick={suivant} aria-label="Musique suivante" className="text-or">⏭</button>
+      <div className={`flex items-center gap-1 text-argent sm:mt-2 sm:gap-2 ${ouvert ? "mt-2" : ""}`}>
+        <button onClick={basculer} aria-label={enLecture ? "Pause" : "Lecture"} className={`${touche} text-lg sm:text-base`}>{enLecture ? "❚❚" : "▶"}</button>
+        <button onClick={suivant} aria-label="Musique suivante" className={`${touche} text-lg sm:text-base`}>⏭</button>
         <input type="range" min={0} max={100} value={volume} onChange={(e) => changerVolume(+e.target.value)}
-          aria-label="Volume" className="w-full accent-rouge" />
+          aria-label="Volume" className={`min-w-0 flex-1 accent-rouge ${ouvert ? "" : "max-sm:hidden"}`} />
         <button onClick={() => { if (ouvert) lecteur.current?.pauseVideo(); setOuvert(!ouvert); }}
-          aria-label={ouvert ? "Réduire" : "Agrandir"} className="text-xs">{ouvert ? "▾" : "▴"}</button>
+          aria-label={ouvert ? "Réduire" : "Agrandir"} className={`${touche} text-xs`}>{ouvert ? "▾" : "▴"}</button>
       </div>
     </div>
   );

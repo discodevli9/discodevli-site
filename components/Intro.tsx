@@ -95,19 +95,24 @@ export default function Intro() {
     const cx = p.offsetLeft + p.offsetWidth / 2, cy = p.offsetTop + p.offsetHeight / 2;
     const zoom = Math.max(innerWidth / p.offsetWidth, innerHeight / p.offsetHeight) * 1.15;
     gsap.set(monde.current, { scale: 1, transformOrigin: `${cx}px ${cy}px` });
-    gsap.timeline({ onComplete: fin })
+    const tel = window.matchMedia("(max-width: 767px), (hover: none)").matches;
+    const sequence = gsap.timeline({ onComplete: fin });
+    sequence
       .to(textes.current, { opacity: 0, duration: 0.4 })
       .to(gens, { y: -14, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 3, stagger: { each: 0.04, from: "random" } }, 0)
       .to(porteG.current, { rotateY: -100, duration: 1.3, ease: "power3.inOut" }, 0.5)
       .to(porteD.current, { rotateY: 100, duration: 1.3, ease: "power3.inOut" }, 0.5)
-      .to(decor.current, { filter: "grayscale(0) contrast(1.05) brightness(1)", duration: 1.2 }, 0.6)
-      .to(monde.current, { scale: zoom, duration: 1.5, ease: "power3.in" }, 1.5); // on passe la porte, sans fondu
+      .to(decor.current, { filter: "grayscale(0) contrast(1.05) brightness(1)", duration: 1.2 }, 0.6);
+    // ordinateur : on passe la porte en zoomant ; téléphone : un zoom de 4x sur un calque plein écran sature la mémoire
+    // graphique et laisse l'écran noir, on fond donc simplement vers le site
+    if (tel) sequence.to(racine.current, { opacity: 0, duration: 0.8, ease: "power1.inOut" }, 1.5);
+    else sequence.to(monde.current, { scale: zoom, duration: 1.5, ease: "power3.in" }, 1.5);
   };
 
   if (!visible) return null;
   return (
     <div ref={racine} onPointerDown={activerSon} className="fixed inset-0 z-[200] overflow-hidden">
-      <div ref={monde} className="absolute inset-0 max-md:will-change-transform" style={{ transformOrigin: "50% 70%" }}>
+      <div ref={monde} className="absolute inset-0" style={{ transformOrigin: "50% 70%" }}>
         <div ref={decor} className="rue-decor absolute inset-0">
           {/* Façade en pierre avec fenêtres */}
           <div className="rue-facade absolute inset-x-0 top-0 h-[84%]">
