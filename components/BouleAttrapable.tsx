@@ -29,7 +29,7 @@ export default function BouleAttrapable() {
   };
   const bouger = (e: React.PointerEvent) => {
     if (!tenue) return;
-    const x = e.clientX - decalage.current.x, y = e.clientY - decalage.current.y;
+    const x = Math.min(innerWidth - 32, Math.max(32, e.clientX - decalage.current.x)), y = Math.min(innerHeight - 32, Math.max(32, e.clientY - decalage.current.y));
     setPos({ x, y });
     document.documentElement.style.setProperty("--lumiere-x", `${x}px`);
     document.documentElement.style.setProperty("--lumiere-y", `${y}px`);
@@ -48,7 +48,7 @@ export default function BouleAttrapable() {
         aria-label="Attrape la boule à facettes pour illuminer le site"
         onPointerDown={prendre} onPointerMove={bouger} onPointerUp={lacher} onPointerCancel={lacher}
         className={`boule-attrapable fixed z-[70] h-16 w-16 -translate-x-1/2 -translate-y-1/2 touch-none select-none ${tenue ? "cursor-grabbing scale-125" : "cursor-grab"}`}
-        style={pos ? { left: pos.x, top: pos.y } : mobile ? { left: 48, bottom: 24 } : { right: 24, bottom: 270 }}
+        style={pos ? { left: pos.x, top: pos.y } : mobile ? { left: 48, bottom: 84 } : { right: 24, bottom: 90 }}
       >
         <span className="logo-halo absolute inset-0 rounded-full" />
         <Image src="/images/logo-boule.png" alt="" width={64} height={64} draggable={false}

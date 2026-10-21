@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import site from "@/content/site.json";
+import contact from "@/content/contact.json";
 import LogoDisco from "./LogoDisco";
 import { allerA } from "./SmoothScroll";
 
@@ -31,9 +32,18 @@ export default function Nav() {
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
         <LogoDisco nom={site.nom} />
 
-        <button className="text-argent lg:hidden" onClick={() => setOuvert(!ouvert)} aria-label="Menu">
-          {ouvert ? "✕" : "☰"}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          {/* Contact direct visible dès l'arrivée sur téléphone */}
+          <a href={contact.email ? `mailto:${contact.email}` : "#contact"}
+            onClick={(e) => { if (!contact.email) { e.preventDefault(); setOuvert(false); allerA("#contact"); } }}
+            aria-label="Me contacter par mail"
+            className="flex items-center gap-1.5 rounded-full bg-rouge px-3 py-2 text-xs font-semibold uppercase tracking-wider text-white">
+            <span aria-hidden>✉</span> Contact
+          </a>
+          <button className="px-2 text-argent" onClick={() => setOuvert(!ouvert)} aria-label="Menu">
+            {ouvert ? "✕" : "☰"}
+          </button>
+        </div>
 
         <ul className={`${ouvert ? "flex" : "hidden"} absolute inset-x-0 top-20 flex-col gap-4 bg-noir p-6 lg:static lg:flex lg:flex-row lg:gap-6 lg:bg-transparent lg:p-0`}>
           {site.navigation.map((l) => (

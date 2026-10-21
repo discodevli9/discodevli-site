@@ -27,18 +27,16 @@ export default function LecteurMusique() {
 
   useEffect(() => {
     if (!playlist || !entre) return;
-    // le lecteur n'est créé qu'une fois entré : la musique est donc déjà demandée
     let demandee = true, pret = false;
     let rampe: ReturnType<typeof setInterval> | undefined;
-    // Lancé par l'intro à la fin du jingle : musique au hasard, le volume monte doucement jusqu'à 25 %
+    const telephone = () => window.matchMedia("(max-width: 639px)").matches;
+    // Lancé par l'intro : "Can't Let Go" d'abord (volume qui monte doucement jusqu'à 25 %), puis le reste au hasard
     const entree = () => {
-      // sur téléphone le lecteur est replié : la musique démarre quand on touche ▶
-      if (window.matchMedia("(max-width: 639px)").matches) return;
+      if (telephone()) return; // sur téléphone la musique démarre quand on touche ▶
       const p = lecteur.current;
       if (!pret) { demandee = true; return; }
       p.unMute(); p.setVolume(0);
-      const n = p.getPlaylist()?.length ?? 1;
-      p.playVideoAt(Math.floor(Math.random() * n));
+      p.playVideo();
       let v = 0;
       clearInterval(rampe);
       rampe = setInterval(() => {
@@ -48,7 +46,6 @@ export default function LecteurMusique() {
       }, 120);
     };
     window.addEventListener("entree-site", entree);
-    // On quitte le site : la musique descend en fondu
     const sortie = () => {
       const p = lecteur.current;
       if (!pret || !p) return;
@@ -61,20 +58,36 @@ export default function LecteurMusique() {
       }, 80);
     };
     window.addEventListener("sortie-site", sortie);
+
+    // Ordre de lecture : "Can't Let Go" en premier, tout le reste mélangé
+    const preparer = async (p: any) => {
+      try {
+        const ids: string[] = p.getPlaylist() || [];
+        if (ids.length) {
+          const titres = await Promise.all(ids.map((id) =>
+            fetch(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${id}`)
+              .then((r) => r.json()).then((j) => String(j.title || "")).catch(() => "")));
+          const premier = titres.findIndex((t) => /can['’]?t let go/i.test(t));
+          const autres = ids.filter((_, k) => k !== premier);
+          for (let k = autres.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [autres[k], autres[r]] = [autres[r], autres[k]]; }
+          const ordre = premier >= 0 ? [ids[premier], ...autres] : autres;
+          p.cuePlaylist(ordre, 0);
+        }
+      } catch { /* on garde la playlist telle quelle */ }
+      p.setVolume(25);
+      pret = true;
+      if (demandee) entree();
+    };
+
     const creer = () => {
       if (!cible.current) return;
-      const zone = document.createElement("div"); // YouTube remplace cet élément par son iframe
+      const zone = document.createElement("div");
       cible.current.replaceChildren(zone);
       lecteur.current = new window.YT.Player(zone, {
         width: 200, height: 200,
         playerVars: { listType: "playlist", list: playlist, autoplay: 0, controls: 1, playsinline: 1 },
         events: {
-          onReady: (e: any) => {
-            e.target.setShuffle(true);
-            e.target.setVolume(25);
-            pret = true;
-            if (demandee) entree();
-          },
+          onReady: (e: any) => { preparer(e.target); },
           onStateChange: (e: any) => setEnLecture(e.data === 1),
         },
       });
@@ -82,9 +95,9 @@ export default function LecteurMusique() {
     if (window.YT?.Player) creer();
     else {
       window.onYouTubeIframeAPIReady = creer;
-      const s = document.createElement("script");
-      s.src = "https://www.youtube.com/iframe_api";
-      document.body.appendChild(s);
+      const sc = document.createElement("script");
+      sc.src = "https://www.youtube.com/iframe_api";
+      document.body.appendChild(sc);
     }
     return () => {
       clearInterval(rampe);
@@ -104,19 +117,19 @@ export default function LecteurMusique() {
   };
   const suivant = () => lecteur.current?.nextVideo();
   // zones tactiles de 44 px sur téléphone
-  const touche = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-or active:bg-white/10 sm:h-auto sm:w-auto sm:rounded-none";
+  const touche = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-or active:bg-white/10 ";
 
   return (
-    <div style={{ bottom: "max(12px, env(safe-area-inset-bottom, 0px))", right: "max(12px, env(safe-area-inset-right, 0px))" }}
-      className={`fixed z-[65] border border-or/40 bg-noir-2/95 shadow-[0_0_20px_rgba(212,175,55,.25)] sm:bottom-4 sm:right-4 sm:backdrop-blur ${
-        ouvert ? "w-[216px] rounded-2xl p-2" : "rounded-full p-1 sm:w-[216px] sm:rounded-2xl sm:p-2"}`}>
+    <div style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      className="fixed inset-x-0 bottom-0 z-[65] border-t border-or/40 bg-noir-2/95 shadow-[0_-4px_20px_rgba(212,175,55,.2)] sm:backdrop-blur">
       {/* Le lecteur YouTube doit rester visible (règles YouTube) : "réduire" met aussi en pause */}
-      <div className={ouvert ? "overflow-hidden rounded-xl" : "hidden"}><div ref={cible} /></div>
-      <div className={`flex items-center gap-1 text-argent sm:mt-2 sm:gap-2 ${ouvert ? "mt-2" : ""}`}>
-        <button onClick={basculer} aria-label={enLecture ? "Pause" : "Lecture"} className={`${touche} text-lg sm:text-base`}>{enLecture ? "❚❚" : "▶"}</button>
-        <button onClick={suivant} aria-label="Musique suivante" className={`${touche} text-lg sm:text-base`}>⏭</button>
+      <div className={ouvert ? "absolute bottom-full left-3 mb-2 overflow-hidden rounded-xl border border-or/40 bg-noir-2" : "hidden"}><div ref={cible} /></div>
+      <div className="mx-auto flex h-14 max-w-5xl items-center gap-2 px-3 text-argent">
+        <button onClick={basculer} aria-label={enLecture ? "Pause" : "Lecture"} className={`${touche} text-lg`}>{enLecture ? "❚❚" : "▶"}</button>
+        <button onClick={suivant} aria-label="Musique suivante" className={`${touche} text-lg`}>⏭</button>
+        <span className="hidden text-xs uppercase tracking-widest text-or sm:inline">Musique</span>
         <input type="range" min={0} max={100} value={volume} onChange={(e) => changerVolume(+e.target.value)}
-          aria-label="Volume" className={`min-w-0 flex-1 accent-rouge ${ouvert ? "" : "max-sm:hidden"}`} />
+          aria-label="Volume" className="min-w-0 flex-1 accent-rouge" />
         <button onClick={() => { if (ouvert) lecteur.current?.pauseVideo(); setOuvert(!ouvert); }}
           aria-label={ouvert ? "Réduire" : "Agrandir"} className={`${touche} text-xs`}>{ouvert ? "▾" : "▴"}</button>
       </div>
