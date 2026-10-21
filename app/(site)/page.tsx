@@ -33,11 +33,14 @@ export default function Page() {
   };
   return (
     <>
-      <section id="accueil" className="relative mx-auto max-w-[1500px] px-4 pb-10 pt-8">
-        <SceneAccueil moi={accueil.moi} photos={accueil.galerie}>
+      <section id="accueil" className="relative mx-auto max-w-[1500px] px-4 pb-10 pt-4 sm:pt-8">
+        <SceneAccueil moi={accueil.moi} photos={accueil.galerie} marques={<>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
+          <BarreMarques />
+        </>}>
           <p className="text-[10px] uppercase tracking-[0.2em] text-rouge-vif sm:text-xs md:text-sm">{accueil.surtitre}</p>
           <h1 className="titre-disco mt-2 text-4xl uppercase sm:mt-3 sm:text-6xl leading-none md:text-7xl">{accueil.titre}</h1>
-          <div className="mt-6"><TexteRiche texte={accueil.texte} className="text-sm leading-relaxed text-argent sm:text-base md:text-lg" /></div>
+          <div className="mt-3 sm:mt-6"><TexteRiche texte={accueil.texte} className="text-[13px] leading-snug text-argent sm:text-base sm:leading-relaxed md:text-lg" /></div>
           <BoutonsAccueil contact={accueil.boutonContact} services={accueil.boutonServices} />
           <div className="hidden lg:block">
             <p className="mt-8 text-xs uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
@@ -54,13 +57,6 @@ export default function Page() {
         <Section id={l.href.slice(1)} titre={l.label}>
           {contenus[l.href] ?? <p className="text-argent">Bientôt ici.</p>}
         </Section>
-        {/* téléphone : les marques défilent juste sous les services */}
-        {l.href === "#services" && (
-          <div className="overflow-x-clip px-4 pb-8 lg:hidden">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
-            <BarreMarques />
-          </div>
-        )}
         </Fragment>
       ))}
     </>
