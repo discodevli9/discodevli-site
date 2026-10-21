@@ -31,9 +31,9 @@ export default function SceneAccueil({ moi, photos, children }: { moi: Photo; ph
   return (
     <div ref={scene} className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)]">
       {/* Textes + silhouette collés ensemble : ils restent côte à côte quel que soit le zoom */}
-      <div className="flex w-full min-w-0 max-w-full flex-row items-end gap-3 sm:gap-6 lg:sticky lg:top-24">
+      <div className="flex w-full min-w-0 max-w-full flex-row items-stretch gap-3 sm:items-end sm:gap-6 lg:sticky lg:top-24">
         <div className="w-full min-w-0 max-w-full flex-1 overflow-x-clip">{children}</div>
-        <div className="scene-moi relative w-[38%] shrink-0 sm:w-[36%]" style={{ aspectRatio: `${moi.largeur || 3} / ${moi.hauteur || 8}` }}>
+        <div className="scene-moi relative w-[34%] shrink-0 sm:w-[36%] sm:[aspect-ratio:var(--r)]" style={{ "--r": `${moi.largeur || 3} / ${moi.hauteur || 8}` } as React.CSSProperties}>
           <Image src={moi.src} alt={moi.alt} fill priority sizes="(max-width:640px) 50vw, 20vw"
             className="object-contain object-bottom drop-shadow-[0_0_35px_rgba(225,6,0,.45)]" />
         </div>
