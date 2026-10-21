@@ -44,11 +44,7 @@ export default function Page() {
             <BarreMarques />
           </div>
         </SceneAccueil>
-        {/* téléphone : les marques passent sous les photos */}
-        <div className="mt-6 overflow-x-clip lg:hidden">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
-          <BarreMarques />
-        </div>
+
       </section>
 
       {bientot.map((l) => (
@@ -58,6 +54,13 @@ export default function Page() {
         <Section id={l.href.slice(1)} titre={l.label}>
           {contenus[l.href] ?? <p className="text-argent">Bientôt ici.</p>}
         </Section>
+        {/* téléphone : les marques défilent juste sous les services */}
+        {l.href === "#services" && (
+          <div className="overflow-x-clip px-4 pb-8 lg:hidden">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
+            <BarreMarques />
+          </div>
+        )}
         </Fragment>
       ))}
     </>

@@ -256,3 +256,7 @@ body { overflow-x: clip; max-width: 100vw; }
 @media (max-width: 767px) {
   main, section { max-width: 100vw; overflow-x: clip; }
 }
+
+/* Ta photo : à la hauteur du bloc de texte sur téléphone */
+.scene-moi { height: 250px; align-self: flex-end; }
+@media (min-width: 640px) { .scene-moi { height: auto; aspect-ratio: var(--r); } }
