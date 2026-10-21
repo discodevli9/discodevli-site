@@ -35,13 +35,20 @@ export default function Page() {
     <>
       <section id="accueil" className="relative mx-auto max-w-[1500px] px-4 pb-10 pt-8">
         <SceneAccueil moi={accueil.moi} photos={accueil.galerie}>
-          <p className="text-xs uppercase tracking-[0.25em] text-rouge-vif md:text-sm">{accueil.surtitre}</p>
-          <h1 className="titre-disco mt-3 text-6xl uppercase leading-none md:text-7xl">{accueil.titre}</h1>
-          <div className="mt-6"><TexteRiche texte={accueil.texte} className="leading-relaxed text-argent md:text-lg" /></div>
+          <p className="text-[10px] uppercase tracking-[0.2em] text-rouge-vif sm:text-xs md:text-sm">{accueil.surtitre}</p>
+          <h1 className="titre-disco mt-2 text-4xl uppercase sm:mt-3 sm:text-6xl leading-none md:text-7xl">{accueil.titre}</h1>
+          <div className="mt-6"><TexteRiche texte={accueil.texte} className="text-sm leading-relaxed text-argent sm:text-base md:text-lg" /></div>
           <BoutonsAccueil contact={accueil.boutonContact} services={accueil.boutonServices} />
-          <p className="mt-8 text-xs uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
-          <BarreMarques />
+          <div className="hidden lg:block">
+            <p className="mt-8 text-xs uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
+            <BarreMarques />
+          </div>
         </SceneAccueil>
+        {/* téléphone : les marques passent sous les photos */}
+        <div className="mt-6 overflow-x-clip lg:hidden">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-or">{accueil.titreMarques}</p>
+          <BarreMarques />
+        </div>
       </section>
 
       {bientot.map((l) => (

@@ -53,6 +53,14 @@ export default function Intro() {
   }, []);
 
   useEffect(() => {
+    // Téléphone : pas d'intro, le site s'affiche directement
+    if (window.matchMedia("(max-width: 767px), (hover: none)").matches) {
+      window.__siteVisible = true;
+      setVisible(false);
+      window.dispatchEvent(new Event("entree-site"));
+      window.dispatchEvent(new Event("site-visible"));
+      return;
+    }
     document.documentElement.style.overflow = "hidden";
     ambianceDehors().then(setSonActif); // marche seulement si le navigateur autorise le son d'office
     const tl = gsap.timeline();
@@ -111,7 +119,7 @@ export default function Intro() {
 
   if (!visible) return null;
   return (
-    <div ref={racine} onPointerDown={activerSon} className="fixed inset-0 z-[200] overflow-hidden">
+    <div ref={racine} onPointerDown={activerSon} className="fixed inset-0 z-[200] overflow-hidden max-md:hidden [@media(hover:none)]:hidden">
       <div ref={monde} className="absolute inset-0" style={{ transformOrigin: "50% 70%" }}>
         <div ref={decor} className="rue-decor absolute inset-0">
           {/* Façade en pierre avec fenêtres */}

@@ -56,9 +56,9 @@ export default function Galerie({ photos, colonnes = "columns-2 md:columns-3 lg:
   const [ouverte, setOuverte] = useState<number | null>(null);
   return (
     <>
-      <div className={`gap-3 ${colonnes}`}>
+      <div className={`${colonnes.includes("gap-") ? "" : "gap-3"} ${colonnes}`}>
         {photos.map((p, i) => (
-          <div key={p.src} className={`mb-3 break-inside-avoid ${classePhoto}`}>
+          <div key={p.src} className={`mb-1.5 break-inside-avoid sm:mb-3 ${classePhoto}`}>
             <PhotoBrute p={p} onClick={() => setOuverte(i)} sizes={sizes} priority={i < 4} />
           </div>
         ))}
