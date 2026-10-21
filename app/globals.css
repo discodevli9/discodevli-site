@@ -249,3 +249,10 @@ html { -webkit-tap-highlight-color: transparent; }
   .site-illumine .illumination { visibility: visible; animation: none; }
   .carte-service { transform: none; }
 }
+
+/* Mobile : jamais plus large que l'écran (évite le dézoom automatique) */
+html { overflow-x: clip; max-width: 100%; }
+body { overflow-x: clip; max-width: 100vw; }
+@media (max-width: 767px) {
+  main, section { max-width: 100vw; overflow-x: clip; }
+}

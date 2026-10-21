@@ -29,11 +29,11 @@ export default function SceneAccueil({ moi, photos, children }: { moi: Photo; ph
   }, []);
 
   return (
-    <div ref={scene} className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)]">
+    <div ref={scene} className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)]">
       {/* Textes + silhouette collés ensemble : ils restent côte à côte quel que soit le zoom */}
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-end lg:sticky lg:top-24">
         <div className="min-w-0 flex-1">{children}</div>
-        <div className="scene-moi relative w-1/2 shrink-0 sm:w-[36%]" style={{ aspectRatio: `${moi.largeur || 3} / ${moi.hauteur || 8}` }}>
+        <div className="scene-moi relative w-2/5 max-w-[200px] shrink-0 sm:w-[36%] sm:max-w-none" style={{ aspectRatio: `${moi.largeur || 3} / ${moi.hauteur || 8}` }}>
           <Image src={moi.src} alt={moi.alt} fill priority sizes="(max-width:640px) 50vw, 20vw"
             className="object-contain object-bottom drop-shadow-[0_0_35px_rgba(225,6,0,.45)]" />
         </div>
